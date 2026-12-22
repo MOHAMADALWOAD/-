@@ -1,0 +1,186 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted administrator membership document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["admin"] },
+        "label": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["role", "createdAt"]
+    },
+    "League": {
+      "title": "League",
+      "description": "Custom football league or tournament managed by administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 100 },
+        "shortName": { "type": "string", "maxLength": 40 },
+        "region": { "type": "string", "maxLength": 60 },
+        "season": { "type": "string", "maxLength": 20 },
+        "accentColor": { "type": "string", "maxLength": 16 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "shortName", "region", "season", "accentColor", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Team": {
+      "title": "Team",
+      "description": "Custom football club or team managed by administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 100 },
+        "shortName": { "type": "string", "maxLength": 40 },
+        "leagueId": { "type": "string", "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "country": { "type": "string", "maxLength": 60 },
+        "stadium": { "type": "string", "maxLength": 100 },
+        "coach": { "type": "string", "maxLength": 80 },
+        "primaryColor": { "type": "string", "maxLength": 16 },
+        "secondaryColor": { "type": "string", "maxLength": 16 },
+        "crestShape": { "type": "string", "enum": ["shield", "circle", "hexagon", "diamond"] },
+        "crestStripe": { "type": "string", "enum": ["solid", "split", "band", "stripes"] },
+        "code": { "type": "string", "maxLength": 4 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "name", "shortName", "leagueId", "country", "stadium", "coach",
+        "primaryColor", "secondaryColor", "crestShape", "crestStripe", "code",
+        "createdBy", "createdAt", "updatedAt"
+      ]
+    },
+    "Player": {
+      "title": "Player",
+      "description": "Custom player profile and season stats managed by administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 100 },
+        "teamId": { "type": "string", "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "leagueId": { "type": "string", "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shirtNumber": { "type": "number" },
+        "position": { "type": "string", "maxLength": 40 },
+        "matches": { "type": "number" },
+        "goals": { "type": "number" },
+        "assists": { "type": "number" },
+        "penalties": { "type": "number" },
+        "cleanSheets": { "type": "number" },
+        "minutesPerGoal": { "type": "number" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "name", "teamId", "leagueId", "shirtNumber", "position",
+        "matches", "goals", "assists", "penalties", "cleanSheets", "minutesPerGoal",
+        "createdBy", "createdAt", "updatedAt"
+      ]
+    },
+    "Match": {
+      "title": "Match",
+      "description": "Public football match record managed by administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "leagueId": { "type": "string", "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateOffset": { "type": "number" },
+        "kickoff": { "type": "string", "maxLength": 10 },
+        "venue": { "type": "string", "maxLength": 120 },
+        "round": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["live", "upcoming", "finished"] },
+        "minute": { "type": "number" },
+        "homeTeamId": { "type": "string", "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "awayTeamId": { "type": "string", "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "homeScore": { "type": "number" },
+        "awayScore": { "type": "number" },
+        "homeFormation": { "type": "string", "maxLength": 16 },
+        "awayFormation": { "type": "string", "maxLength": 16 },
+        "referee": { "type": "string", "maxLength": 80 },
+        "broadcast": { "type": "string", "maxLength": 80 },
+        "isFeatured": { "type": "boolean" },
+        "events": { "type": "array" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "leagueId", "dateOffset", "kickoff", "venue", "round", "status",
+        "homeTeamId", "awayTeamId", "homeScore", "awayScore",
+        "homeFormation", "awayFormation", "referee", "broadcast",
+        "events", "updatedBy", "createdAt", "updatedAt"
+      ]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "Published football news or tactical analysis article managed by administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 180 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "body": { "type": "array" },
+        "category": { "type": "string", "enum": ["analysis", "transfers", "arab", "europe"] },
+        "categoryLabel": { "type": "string", "maxLength": 40 },
+        "author": { "type": "string", "maxLength": 80 },
+        "publishedAt": { "type": "string", "maxLength": 40 },
+        "readTime": { "type": "string", "maxLength": 30 },
+        "imageUrl": { "type": "string", "maxLength": 300 },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "title", "summary", "body", "category", "categoryLabel",
+        "author", "publishedAt", "readTime", "authorUid", "createdAt", "updatedAt"
+      ]
+    },
+    "UserPrefs": {
+      "title": "UserPrefs",
+      "description": "Private favorite teams and match predictions belonging strictly to one user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "favoriteTeams": { "type": "array" },
+        "predictions": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "favoriteTeams", "predictions", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role documents checked by security rules."
+    },
+    "/leagues/{leagueId}": {
+      "schema": { "$ref": "#/entities/League" },
+      "description": "Publicly readable football leagues editable exclusively by admins."
+    },
+    "/teams/{teamId}": {
+      "schema": { "$ref": "#/entities/Team" },
+      "description": "Publicly readable football teams editable exclusively by admins."
+    },
+    "/players/{playerId}": {
+      "schema": { "$ref": "#/entities/Player" },
+      "description": "Publicly readable football players editable exclusively by admins."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/Match" },
+      "description": "Publicly readable football matches editable exclusively by admins."
+    },
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "Publicly readable sports news articles editable exclusively by admins."
+    },
+    "/userPrefs/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrefs" },
+      "description": "Per-user private favorites and predictions."
+    }
+  }
+}

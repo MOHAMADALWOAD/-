@@ -1,0 +1,6 @@
+{
+  "name": "المدرج",
+  "description": "منصة كرة القدم العربية لمتابعة النتائج المباشرة، جداول الدوريات، الهدافين، التشكيلات التكتيكية والأخبار.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

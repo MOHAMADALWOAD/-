@@ -1,0 +1,13 @@
+{
+  "appId": "com.ummalqura.koora.user",
+  "appName": "أم القرى كورة",
+  "webDir": "dist",
+  "server": {
+    "url": "https://ais-pre-4cyjkxrsjrx3ve2tytsaev-213095137608.asia-southeast1.run.app/?app=user",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0B6B43"
+  }
+}

@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أم القرى كورة — نسخة المستخدم</title>
+  <meta name="theme-color" content="#0B6B43" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F6F8;
+      --surface: #FFFFFF;
+      --surface-2: #F8FAFC;
+      --border: #E2E8F0;
+      --text: #111827;
+      --muted: #64748B;
+      --primary: #0B6B43;
+      --primary-hover: #095636;
+      --live: #C81E1E;
+      --header-bg: rgba(255,255,255,0.95);
+    }
+    html.dark {
+      --bg: #0B0F13;
+      --surface: #141B22;
+      --surface-2: #0D1318;
+      --border: #1E293B;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --header-bg: rgba(17,23,29,0.95);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: "IBM Plex Sans Arabic", "Cairo", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .font-display {
+      font-family: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
+      margin: 0;
+    }
+    .score-ltr {
+      direction: ltr; unicode-bidi: isolate;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 30; height: 60px;
+      background: var(--header-bg); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand {
+      font-family: "Cairo", sans-serif; font-weight: 800; font-size: 20px;
+      background: none; border: 0; color: inherit; white-space: nowrap; padding: 0;
+    }
+    .nav-desktop { display: none; align-items: center; gap: 24px; font-size: 14px; font-weight: 500; }
+    .nav-link {
+      position: relative; background: none; border: 0; color: var(--muted);
+      padding: 6px 0; white-space: nowrap; transition: color 0.15s;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--text); font-weight: 700; }
+    .nav-link.active::after {
+      content: ""; position: absolute; inset-inline: 0; bottom: -14px;
+      height: 2px; background: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 40px; padding: 0 16px; border-radius: 10px;
+      border: 1px solid transparent; font-size: 13px; font-weight: 600;
+      white-space: nowrap; transition: opacity 0.15s, background 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-chip {
+      min-height: 34px; padding: 0 10px; border-radius: 8px; font-size: 12px;
+      font-weight: 600; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text);
+    }
+
+    main { padding: 20px 0 88px; }
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+    .card-pad { padding: 20px; }
+    .card-head {
+      padding: 12px 18px; background: var(--surface-2); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-family: "Cairo", sans-serif; font-weight: 700; font-size: 14px;
+    }
+    .hero {
+      position: relative; border-radius: 18px; padding: 28px 24px; color: #fff;
+      background:
+        linear-gradient(270deg, rgba(11,16,21,0.92), rgba(11,107,67,0.72)),
+        repeating-linear-gradient(90deg, #0f5f3b 0px, #0f5f3b 48px, #0d5233 48px, #0d5233 96px);
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 18px; margin-bottom: 20px;
+    }
+    .hero h1 { font-size: 28px; font-weight: 800; }
+    .hero p { margin: 6px 0 0; color: #E2E8F0; font-size: 14px; max-width: 560px; line-height: 1.7; }
+
+    input[type="search"], select {
+      width: 100%; min-height: 40px; padding: 8px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      font-size: 14px; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--primary); }
+
+    .seg {
+      display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px;
+      border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .seg button {
+      border: 0; background: transparent; color: var(--muted); padding: 7px 14px;
+      border-radius: 8px; font-size: 12px; font-weight: 600; white-space: nowrap;
+    }
+    .seg button.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+    .date-strip { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .date-btn {
+      min-height: 40px; padding: 0 16px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 13px; font-weight: 600;
+    }
+    .date-btn.active { background: #0F172A; color: #fff; border-color: #0F172A; }
+    html.dark .date-btn.active { background: #fff; color: #0F172A; border-color: #fff; }
+
+    .match-row {
+      display: grid; grid-template-columns: 64px 1fr auto 1fr 40px;
+      align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--border);
+    }
+    .match-row:last-child { border-bottom: 0; }
+    .team-cell { display: flex; align-items: center; gap: 8px; min-width: 0; font-weight: 600; font-size: 14px; }
+    .team-cell.home { justify-content: flex-end; }
+    .team-cell.away { justify-content: flex-start; }
+    .team-cell span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .score-box { min-width: 60px; text-align: center; font-size: 18px; font-weight: 700; }
+    .status-live { color: var(--live); font-weight: 700; font-size: 11px; text-align: center; }
+    .status-muted { color: var(--muted); font-size: 11px; text-align: center; font-weight: 600; }
+    .fav-btn { background: none; border: 0; font-size: 18px; color: #CBD5E1; min-width: 36px; min-height: 36px; }
+    .fav-btn.active { color: #F59E0B; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px; }
+    th, td { padding: 11px 10px; text-align: center; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-2); color: var(--muted); font-size: 12px; font-weight: 600; }
+    td.right, th.right { text-align: right; }
+    tr:last-child td { border-bottom: 0; }
+    .form-badges { display: inline-flex; gap: 3px; }
+    .form-b {
+      width: 20px; height: 20px; border-radius: 4px; color: #fff;
+      font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .form-W { background: #0B6B43; }
+    .form-D { background: #64748B; }
+    .form-L { background: #C81E1E; }
+
+    .list-item {
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .list-item:last-child { border-bottom: 0; }
+    .empty { padding: 36px 20px; text-align: center; color: var(--muted); font-size: 14px; }
+    .empty h2 { color: var(--text); font-size: 18px; margin-bottom: 6px; }
+    .toast {
+      position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%); z-index: 60;
+      background: #0F172A; color: #fff; padding: 10px 18px; border-radius: 12px;
+      font-size: 13px; font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; inset-inline: 0; z-index: 40; height: 64px;
+      background: var(--header-bg); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+    }
+    .bottom-nav button {
+      background: none; border: 0; color: var(--muted); font-size: 11px; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    }
+    .bottom-nav button.active { color: var(--primary); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50; background: rgba(2,6,23,0.72);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal {
+      width: 100%; max-width: 640px; max-height: 88vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 20px;
+    }
+
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .row-gap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .space-y { display: flex; flex-direction: column; gap: 16px; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+    .desktop-footer {
+      display: none; border-top: 1px solid var(--border);
+      background: var(--surface); padding: 18px 0; font-size: 12px; color: var(--muted);
+    }
+
+    @media (min-width: 820px) {
+      .nav-desktop { display: flex; }
+      .bottom-nav { display: none; }
+      .desktop-footer { display: block; }
+      main { padding: 24px 0 40px; }
+      .grid-2-main { display: grid; grid-template-columns: 2fr 1fr; gap: 22px; align-items: start; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="toast-root"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ummalqura_koora_standalone_v1';
+
+      const defaultState = () => ({
+        leagues: [],
+        teams: [],
+        players: [],
+        matches: [],
+        articles: [],
+        favorites: [],
+        predictions: {},
+        theme: 'light'
+      });
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return Object.assign(defaultState(), JSON.parse(raw));
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      const state = loadState();
+      const ui = {
+        tab: 'matches',
+        selectedDate: 0,
+        search: '',
+        statusFilter: 'all',
+        leagueFilter: 'all',
+        standingsLeagueId: '',
+        standingsSort: 'points',
+        scorersMetric: 'goals',
+        scorersLeague: 'all',
+        newsCategory: 'all',
+        openMatchId: null,
+        openArticleId: null
+      };
+
+      function savePrefs() {
+        try {
+          const latest = loadState();
+          latest.favorites = state.favorites;
+          latest.predictions = state.predictions;
+          latest.theme = state.theme;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(latest));
+        } catch (e) {}
+      }
+
+      function applyTheme() {
+        document.documentElement.classList.toggle('dark', state.theme === 'dark');
+      }
+
+      let toastTimer = null;
+      function toast(msg) {
+        const root = document.getElementById('toast-root');
+        root.innerHTML = `<div class="toast">${esc(msg)}</div>`;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { root.innerHTML = ''; }, 3000);
+      }
+
+      function esc(v) {
+        return String(v == null ? '' : v)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function teamById(id) { return state.teams.find(t => t.id === id) || null; }
+      function leagueById(id) { return state.leagues.find(l => l.id === id) || null; }
+
+      function renderCrest(team, size) {
+        const s = size || 28;
+        const p = esc(team.primaryColor || '#0B6B43');
+        const sec = esc(team.secondaryColor || '#FFFFFF');
+        const code = esc((team.code || 'FC').slice(0, 4).toUpperCase());
+        const clipId = 'c_' + Math.random().toString(36).slice(2, 8);
+        let shape = 'M20 2 L35 8 L33 25 C31 32 25 36 20 38 C15 36 9 32 7 25 L5 8 Z';
+        if (team.crestShape === 'circle') shape = 'M20 2 A18 18 0 1 0 20 38 A18 18 0 1 0 20 2 Z';
+        else if (team.crestShape === 'hexagon') shape = 'M20 2 L36 11 L36 29 L20 38 L4 29 L4 11 Z';
+        else if (team.crestShape === 'diamond') shape = 'M20 2 L37 20 L20 38 L3 20 Z';
+
+        let pattern = '';
+        if (team.crestStripe === 'stripes') {
+          pattern = `<rect x="10" y="0" width="5" height="40" fill="${sec}" opacity="0.88"/><rect x="25" y="0" width="5" height="40" fill="${sec}" opacity="0.88"/>`;
+        } else if (team.crestStripe === 'split') {
+          pattern = `<rect x="20" y="0" width="20" height="40" fill="${sec}" opacity="0.9"/>`;
+        } else if (team.crestStripe === 'band') {
+          pattern = `<polygon points="0,30 40,4 40,14 0,40" fill="${sec}" opacity="0.9"/>`;
+        }
+
+        return `<svg width="${s}" height="${s}" viewBox="0 0 40 40" style="flex-shrink:0" aria-hidden="true">
+          <defs><clipPath id="${clipId}"><path d="${shape}"/></clipPath></defs>
+          <path d="${shape}" fill="${p}" stroke="${sec}" stroke-width="1.6"/>
+          <g clip-path="url(#${clipId})">${pattern}</g>
+          <rect x="7" y="13" width="26" height="14" rx="3" fill="rgba(0,0,0,0.52)"/>
+          <text x="20" y="23.5" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700" font-family="IBM Plex Mono, monospace">${code}</text>
+        </svg>`;
+      }
+
+      function computeStandings(leagueId) {
+        const lgTeams = state.teams.filter(t => t.leagueId === leagueId);
+        const lgMatches = state.matches.filter(m => m.leagueId === leagueId && m.status === 'finished');
+        const map = new Map();
+        const ensure = (id) => {
+          if (!map.has(id)) {
+            map.set(id, { teamId: id, played: 0, won: 0, drawn: 0, lost: 0, gf: 0, ga: 0, points: 0, form: [] });
+          }
+          return map.get(id);
+        };
+        lgTeams.forEach(t => ensure(t.id));
+        lgMatches.forEach(m => {
+          const h = ensure(m.homeTeamId);
+          const a = ensure(m.awayTeamId);
+          h.played++; a.played++;
+          h.gf += m.homeScore; h.ga += m.awayScore;
+          a.gf += m.awayScore; a.ga += m.homeScore;
+          if (m.homeScore > m.awayScore) {
+            h.won++; h.points += 3; a.lost++; h.form.push('W'); a.form.push('L');
+          } else if (m.homeScore < m.awayScore) {
+            a.won++; a.points += 3; h.lost++; a.form.push('W'); h.form.push('L');
+          } else {
+            h.drawn++; a.drawn++; h.points++; a.points++; h.form.push('D'); a.form.push('D');
+          }
+        });
+        const rows = Array.from(map.values()).sort((a, b) => {
+          if (b.points !== a.points) return b.points - a.points;
+          const gdA = a.gf - a.ga, gdB = b.gf - b.ga;
+          if (gdB !== gdA) return gdB - gdA;
+          return b.gf - a.gf;
+        });
+        return rows.map((r, i) => Object.assign({}, r, { rank: i + 1, gd: r.gf - r.ga, form: r.form.slice(-5) }));
+      }
+
+      function renderHeader() {
+        const tabs = [
+          { id: 'matches', label: 'المباريات' },
+          { id: 'standings', label: 'الدوريات' },
+          { id: 'scorers', label: 'الهدافون' },
+          { id: 'news', label: 'الأخبار' },
+          { id: 'favorites', label: 'المفضلة' }
+        ];
+        return `
+          <header class="topbar">
+            <div class="container topbar-inner">
+              <button class="brand" data-nav="matches">أم القرى كورة</button>
+              <nav class="nav-desktop">
+                ${tabs.map(t => `<button class="nav-link ${ui.tab === t.id ? 'active' : ''}" data-nav="${t.id}">${esc(t.label)}</button>`).join('')}
+              </nav>
+              <button class="btn btn-primary" data-action="refresh">تحديث النتائج</button>
+            </div>
+          </header>
+          <nav class="bottom-nav">
+            ${tabs.map(t => `<button class="${ui.tab === t.id ? 'active' : ''}" data-nav="${t.id}">${esc(t.label)}</button>`).join('')}
+          </nav>
+        `;
+      }
+
+      function renderMatches() {
+        const featured = state.matches.find(m => m.status === 'live') || state.matches[0];
+        const fh = featured ? teamById(featured.homeTeamId) : null;
+        const fa = featured ? teamById(featured.awayTeamId) : null;
+        const fl = featured ? leagueById(featured.leagueId) : null;
+
+        let heroHtml = '';
+        if (featured && fh && fa) {
+          heroHtml = `
+            <section class="hero">
+              <div class="space-y" style="gap:10px">
+                <div style="font-size:12px;color:#CBD5E1">${esc(fl ? fl.name : '')} · ${esc(featured.round)} · ${esc(featured.venue)}</div>
+                <div class="row-gap" style="gap:18px">
+                  <div class="row-gap">${renderCrest(fh, 42)}<strong class="font-display" style="font-size:20px">${esc(fh.name)}</strong></div>
+                  <div style="text-align:center">
+                    <div class="score-ltr" style="font-size:32px;font-weight:700">${featured.homeScore} - ${featured.awayScore}</div>
+                    <div style="font-size:12px;color:#FCA5A5;font-weight:700">${featured.status === 'live' ? `مباشر · ${featured.minute || 1}'` : featured.status === 'finished' ? 'انتهت' : `تنطلق ${esc(featured.kickoff)}`}</div>
+                  </div>
+                  <div class="row-gap">${renderCrest(fa, 42)}<strong class="font-display" style="font-size:20px">${esc(fa.name)}</strong></div>
+                </div>
+              </div>
+              <button class="btn" style="background:#fff;color:#0F172A" data-open-match="${esc(featured.id)}">تفاصيل المباراة</button>
+            </section>`;
+        } else {
+          heroHtml = `
+            <section class="hero">
+              <div>
+                <div style="font-size:12px;color:#6EE7B7;font-weight:700;margin-bottom:4px">
+                  ${state.leagues.length ? esc(state.leagues[0].name) : 'أم القرى كورة'}
+                </div>
+                <h1>أم القرى كورة</h1>
+                <p>تابع نتائج المباريات المباشرة وجداول الترتيب وقائمة الهدافين وآخر الأخبار لحظة بلحظة.</p>
+              </div>
+            </section>`;
+        }
+
+        const q = ui.search.trim().toLowerCase();
+        const filtered = state.matches.filter(m => {
+          if (m.dateOffset !== ui.selectedDate) return false;
+          if (ui.statusFilter !== 'all' && m.status !== ui.statusFilter) return false;
+          if (ui.leagueFilter !== 'all' && m.leagueId !== ui.leagueFilter) return false;
+          if (q) {
+            const h = teamById(m.homeTeamId), a = teamById(m.awayTeamId), l = leagueById(m.leagueId);
+            const hay = `${h ? h.name : ''} ${a ? a.name : ''} ${l ? l.name : ''} ${m.venue}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const grouped = state.leagues
+          .map(lg => ({ lg, items: filtered.filter(m => m.leagueId === lg.id) }))
+          .filter(g => g.items.length > 0);
+
+        const sidebarLg = state.leagues.find(l => l.id === ui.standingsLeagueId) || state.leagues[0];
+        const sidebarRows = sidebarLg ? computeStandings(sidebarLg.id).slice(0, 5) : [];
+        const topScorers = [...state.players].sort((a, b) => b.goals - a.goals).slice(0, 4);
+
+        return `
+          ${heroHtml}
+          <div class="grid-2-main">
+            <div class="space-y">
+              <div class="row-between">
+                <div class="date-strip">
+                  ${[[-1,'أمس'],[0,'اليوم'],[1,'غدًا'],[2,'بعد غد']].map(([o,l]) => `<button class="date-btn ${ui.selectedDate === o ? 'active' : ''}" data-date="${o}">${l}</button>`).join('')}
+                </div>
+                <button class="btn btn-outline" data-action="toggle-theme">${state.theme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي'}</button>
+              </div>
+
+              <div class="card card-pad" style="padding:14px">
+                <div class="row-between">
+                  <input type="search" id="search-input" placeholder="ابحث عن فريق أو بطولة أو ملعب..." value="${esc(ui.search)}" style="flex:1;min-width:180px" />
+                  <div class="seg">
+                    ${[['all','الكل'],['live','مباشر'],['upcoming','قادمة'],['finished','انتهت']].map(([k,l]) => `<button class="${ui.statusFilter === k ? 'active' : ''}" data-status="${k}">${l}</button>`).join('')}
+                  </div>
+                  ${state.leagues.length > 1 ? `
+                    <select id="match-league-filter" style="width:auto;min-width:140px">
+                      <option value="all">كل الدوريات</option>
+                      ${state.leagues.map(l => `<option value="${esc(l.id)}" ${ui.leagueFilter === l.id ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}
+                    </select>` : ''}
+                </div>
+              </div>
+
+              ${grouped.length === 0 ? `
+                <div class="card empty">
+                  <h2>${state.matches.length === 0 ? 'لا توجد مباريات متاحة حاليًا' : 'لا توجد مباريات مطابقة للفلتر'}</h2>
+                  <p>${state.matches.length === 0 ? 'ستظهر هنا مواعيد ونتائج المباريات فور تحديثها.' : 'جرّب اختيار يوم آخر أو مسح البحث.'}</p>
+                </div>` : grouped.map(({ lg, items }) => `
+                <section class="card">
+                  <div class="card-head">
+                    <span class="row-gap"><span class="dot" style="background:${esc(lg.accentColor)}"></span>${esc(lg.name)}</span>
+                    <span class="muted">${items.length} مباراة</span>
+                  </div>
+                  ${items.map(m => {
+                    const h = teamById(m.homeTeamId), a = teamById(m.awayTeamId);
+                    if (!h || !a) return '';
+                    const isFav = state.favorites.includes(h.id) || state.favorites.includes(a.id);
+                    return `
+                      <div class="match-row">
+                        <div class="${m.status === 'live' ? 'status-live' : 'status-muted'}">
+                          ${m.status === 'live' ? `مباشر ${m.minute || 1}'` : m.status === 'finished' ? 'انتهت' : esc(m.kickoff)}
+                        </div>
+                        <div class="team-cell home" data-open-match="${esc(m.id)}" style="cursor:pointer">
+                          <span>${esc(h.shortName)}</span>${renderCrest(h, 28)}
+                        </div>
+                        <div class="score-box score-ltr" data-open-match="${esc(m.id)}" style="cursor:pointer;color:${m.status === 'live' ? 'var(--live)' : 'var(--text)'}">
+                          ${m.status === 'upcoming' ? '<span style="font-size:12px;color:var(--muted)">ضد</span>' : `${m.homeScore} - ${m.awayScore}`}
+                        </div>
+                        <div class="team-cell away" data-open-match="${esc(m.id)}" style="cursor:pointer">
+                          ${renderCrest(a, 28)}<span>${esc(a.shortName)}</span>
+                        </div>
+                        <button class="fav-btn ${isFav ? 'active' : ''}" data-fav="${esc(h.id)}" title="متابعة">${isFav ? '★' : '☆'}</button>
+                      </div>`;
+                  }).join('')}
+                </section>`).join('')}
+            </div>
+
+            <aside class="space-y">
+              <section class="card">
+                <div class="card-head">
+                  <span>صدارة الترتيب</span>
+                  <button class="btn-chip" data-nav="standings">الجدول الكامل</button>
+                </div>
+                <div style="padding:10px 14px">
+                  ${sidebarRows.length === 0 ? `<div class="muted" style="text-align:center;padding:12px">سيظهر جدول الترتيب هنا فور توفر الفرق والنتائج.</div>` : `
+                    <table style="min-width:0">
+                      <thead><tr><th>#</th><th class="right">الفريق</th><th>ل</th><th>نقاط</th></tr></thead>
+                      <tbody>
+                        ${sidebarRows.map(r => {
+                          const t = teamById(r.teamId); if (!t) return '';
+                          return `<tr><td>${r.rank}</td><td class="right"><span class="row-gap">${renderCrest(t,20)}${esc(t.shortName)}</span></td><td class="score-ltr">${r.played}</td><td class="score-ltr"><strong>${r.points}</strong></td></tr>`;
+                        }).join('')}
+                      </tbody>
+                    </table>`}
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <span>سباق الهدافين</span>
+                  <button class="btn-chip" data-nav="scorers">عرض الكل</button>
+                </div>
+                <div>
+                  ${topScorers.length === 0 ? `<div class="muted" style="text-align:center;padding:16px">ستظهر قائمة الهدافين هنا فور توفر الإحصائيات.</div>` : topScorers.map((p, i) => {
+                    const t = teamById(p.teamId);
+                    return `<div class="list-item">
+                      <div class="row-gap">
+                        <span class="muted score-ltr">${i + 1}</span>
+                        ${t ? renderCrest(t, 24) : ''}
+                        <div><strong style="font-size:13px">${esc(p.name)}</strong><div class="muted">${t ? esc(t.shortName) : ''} · ${p.matches} لعب</div></div>
+                      </div>
+                      <strong class="score-ltr" style="color:var(--primary)">${p.goals}</strong>
+                    </div>`;
+                  }).join('')}
+                </div>
+              </section>
+            </aside>
+          </div>
+        `;
+      }
+
+      function renderStandings() {
+        if (state.leagues.length === 0) {
+          return `<div class="card empty">
+            <h2>لا توجد دوريات حالية</h2>
+            <p>ستظهر جداول الترتيب هنا تلقائيًا فور توفر الدوريات والنتائج.</p>
+          </div>`;
+        }
+        const activeLg = state.leagues.find(l => l.id === ui.standingsLeagueId) || state.leagues[0];
+        let rows = computeStandings(activeLg.id);
+        if (ui.standingsSort === 'gf') rows = rows.slice().sort((a,b) => b.gf - a.gf);
+        else if (ui.standingsSort === 'gd') rows = rows.slice().sort((a,b) => b.gd - a.gd);
+
+        return `
+          <div class="space-y">
+            <div class="row-between">
+              <div>
+                <h1 class="font-display" style="font-size:24px">جدول ترتيب ${esc(activeLg.name)}</h1>
+                <div class="muted">موسم ${esc(activeLg.season)} · يُحسب الترتيب تلقائيًا من المباريات المنتهية</div>
+              </div>
+              <button class="btn btn-outline" data-action="cycle-sort">ترتيب حسب: ${ui.standingsSort === 'points' ? 'النقاط' : ui.standingsSort === 'gf' ? 'الأكثر تسجيلًا' : 'فارق الأهداف'}</button>
+            </div>
+
+            ${state.leagues.length > 1 ? `<div class="row-gap">${state.leagues.map(l => `<button class="date-btn ${l.id === activeLg.id ? 'active' : ''}" data-st-lg="${esc(l.id)}">${esc(l.name)}</button>`).join('')}</div>` : ''}
+
+            <div class="card">
+              ${rows.length === 0 ? `<div class="empty">ستظهر فرق وترتيب هذه البطولة هنا فور توفر النتائج.</div>` : `
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>م</th><th class="right">الفريق</th><th>ل</th><th>ف</th><th>ت</th><th>خ</th><th>له</th><th>عليه</th><th>+/-</th><th>نقاط</th><th>آخر 5</th></tr></thead>
+                    <tbody>
+                      ${rows.map(r => {
+                        const t = teamById(r.teamId); if (!t) return '';
+                        return `<tr>
+                          <td class="score-ltr"><strong>${r.rank}</strong></td>
+                          <td class="right"><span class="row-gap">${renderCrest(t,24)}<strong>${esc(t.name)}</strong></span></td>
+                          <td class="score-ltr">${r.played}</td>
+                          <td class="score-ltr">${r.won}</td>
+                          <td class="score-ltr">${r.drawn}</td>
+                          <td class="score-ltr">${r.lost}</td>
+                          <td class="score-ltr">${r.gf}</td>
+                          <td class="score-ltr">${r.ga}</td>
+                          <td class="score-ltr">${r.gd > 0 ? '+' + r.gd : r.gd}</td>
+                          <td class="score-ltr" style="font-size:16px;font-weight:800">${r.points}</td>
+                          <td><span class="form-badges">${r.form.map(f => `<span class="form-b form-${f}">${f === 'W' ? 'ف' : f === 'D' ? 'ت' : 'خ'}</span>`).join('')}</span></td>
+                        </tr>`;
+                      }).join('')}
+                    </tbody>
+                  </table>
+                </div>`}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderScorers() {
+        const list = state.players
+          .filter(p => (ui.scorersLeague === 'all' || p.leagueId === ui.scorersLeague) && p[ui.scorersMetric] > 0)
+          .sort((a, b) => b[ui.scorersMetric] - a[ui.scorersMetric]);
+        const label = ui.scorersMetric === 'goals' ? 'الأهداف' : ui.scorersMetric === 'assists' ? 'الصناعة' : 'الشباك النظيفة';
+        return `
+          <div class="space-y">
+            <div class="row-between">
+              <div>
+                <h1 class="font-display" style="font-size:24px">الهدافون والإحصائيات</h1>
+                <div class="muted">ترتيب الهدافين وصناع اللعب والحراس وفق آخر الإحصائيات</div>
+              </div>
+              <div class="row-gap">
+                <div class="seg">
+                  ${[['goals','الهدافون'],['assists','صناع اللعب'],['cleanSheets','الشباك النظيفة']].map(([k,l]) => `<button class="${ui.scorersMetric === k ? 'active' : ''}" data-sc-metric="${k}">${l}</button>`).join('')}
+                </div>
+                ${state.leagues.length > 1 ? `<select id="sc-league" style="width:auto"><option value="all">كل الدوريات</option>${state.leagues.map(l => `<option value="${esc(l.id)}" ${ui.scorersLeague === l.id ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</select>` : ''}
+              </div>
+            </div>
+            <div class="card">
+              ${list.length === 0 ? `<div class="empty">لا توجد إحصائيات لاعبين متاحة حاليًا.</div>` : `
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>الترتيب</th><th class="right">اللاعب</th><th>المركز</th><th>لعب</th>${ui.scorersMetric === 'goals' ? '<th>جزاء</th><th>د/هدف</th>' : ''}<th>${label}</th></tr></thead>
+                    <tbody>
+                      ${list.map((p, i) => {
+                        const t = teamById(p.teamId);
+                        const mpg = p.goals > 0 && p.matches > 0 ? Math.round((p.matches * 90) / p.goals) : 0;
+                        return `<tr>
+                          <td class="score-ltr"><strong>${i + 1}</strong></td>
+                          <td class="right"><span class="row-gap">${t ? renderCrest(t,22) : ''}<strong>#${p.shirtNumber} ${esc(p.name)}</strong><span class="muted">${t ? esc(t.shortName) : ''}</span></span></td>
+                          <td>${esc(p.position)}</td>
+                          <td class="score-ltr">${p.matches}</td>
+                          ${ui.scorersMetric === 'goals' ? `<td class="score-ltr">${p.penalties}</td><td class="score-ltr">${mpg}'</td>` : ''}
+                          <td class="score-ltr" style="font-size:17px;font-weight:800;color:var(--primary)">${p[ui.scorersMetric]}</td>
+                        </tr>`;
+                      }).join('')}
+                    </tbody>
+                  </table>
+                </div>`}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderNews() {
+        const list = state.articles.filter(a => ui.newsCategory === 'all' || a.category === ui.newsCategory);
+        return `
+          <div class="space-y">
+            <div class="row-between">
+              <h1 class="font-display" style="font-size:24px">الأخبار والتحليلات</h1>
+              <div class="seg">
+                ${[['all','الكل'],['analysis','تحليل'],['arab','دوريات عربية'],['europe','أوروبا'],['transfers','انتقالات']].map(([k,l]) => `<button class="${ui.newsCategory === k ? 'active' : ''}" data-news-cat="${k}">${l}</button>`).join('')}
+              </div>
+            </div>
+            ${list.length === 0 ? `<div class="card empty">لا توجد أخبار متاحة حاليًا.</div>` : `
+              <div class="grid-cards">
+                ${list.map(a => `
+                  <article class="card card-pad space-y" style="gap:8px;cursor:pointer" data-open-art="${esc(a.id)}">
+                    <div class="muted">${esc(a.categoryLabel)} · ${esc(a.author)}</div>
+                    <h3 class="font-display" style="font-size:16px">${esc(a.title)}</h3>
+                    <p style="margin:0;font-size:13px;color:var(--muted)">${esc(a.summary)}</p>
+                  </article>`).join('')}
+              </div>`}
+          </div>
+        `;
+      }
+
+      function renderFavorites() {
+        const favMatches = state.matches.filter(m => state.favorites.includes(m.homeTeamId) || state.favorites.includes(m.awayTeamId));
+        return `
+          <div class="space-y">
+            <h1 class="font-display" style="font-size:24px">الفرق المفضلة</h1>
+            <div class="card">
+              <div class="card-head">مباريات فرقك (${favMatches.length})</div>
+              ${favMatches.length === 0 ? `<div class="empty">اختر فرقك بالأسفل لتظهر مبارياتها هنا.</div>` : favMatches.map(m => {
+                const h = teamById(m.homeTeamId), a = teamById(m.awayTeamId);
+                if (!h || !a) return '';
+                return `<div class="list-item" style="cursor:pointer" data-open-match="${esc(m.id)}">
+                  <span class="row-gap">${renderCrest(h,22)} <strong>${esc(h.shortName)}</strong> <span class="score-ltr">${m.status === 'upcoming' ? 'ضد' : `${m.homeScore} - ${m.awayScore}`}</span> <strong>${esc(a.shortName)}</strong> ${renderCrest(a,22)}</span>
+                  <span class="muted">${m.status === 'live' ? `مباشر ${m.minute || 1}'` : m.status === 'finished' ? 'انتهت' : esc(m.kickoff)}</span>
+                </div>`;
+              }).join('')}
+            </div>
+
+            <div class="space-y">
+              <h2 class="font-display" style="font-size:18px">اختر أنديتك المفضلة</h2>
+              ${state.teams.length === 0 ? `<div class="card empty">لا توجد فرق متاحة حاليًا.</div>` : `
+                <div class="grid-cards">
+                  ${state.teams.map(t => {
+                    const isFav = state.favorites.includes(t.id);
+                    return `<button class="card card-pad row-between" style="padding:14px;border-color:${isFav ? 'var(--primary)' : 'var(--border)'}" data-fav="${esc(t.id)}">
+                      <span class="row-gap">${renderCrest(t,28)}<strong style="font-size:14px">${esc(t.shortName)}</strong></span>
+                      <span style="color:${isFav ? '#F59E0B' : '#CBD5E1'};font-size:18px">${isFav ? '★' : '☆'}</span>
+                    </button>`;
+                  }).join('')}
+                </div>`}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderModal() {
+        if (ui.openMatchId) {
+          const m = state.matches.find(x => x.id === ui.openMatchId);
+          if (!m) return '';
+          const h = teamById(m.homeTeamId), a = teamById(m.awayTeamId), l = leagueById(m.leagueId);
+          if (!h || !a) return '';
+          const pred = state.predictions[m.id];
+          return `
+            <div class="modal-backdrop" data-close-modal="1">
+              <div class="modal space-y" onclick="event.stopPropagation()">
+                <div class="row-between">
+                  <span class="muted">${l ? esc(l.name) : ''} · ${esc(m.round)} · ${esc(m.venue)}</span>
+                  <button class="btn-chip" data-close-modal="1">إغلاق</button>
+                </div>
+                <div class="row-between" style="justify-content:center;gap:24px;padding:12px 0">
+                  <div style="text-align:center">${renderCrest(h,48)}<div style="font-weight:700;margin-top:6px">${esc(h.name)}</div></div>
+                  <div style="text-align:center">
+                    <div class="score-ltr" style="font-size:34px;font-weight:800">${m.homeScore} - ${m.awayScore}</div>
+                    <div class="${m.status === 'live' ? 'status-live' : 'status-muted'}">${m.status === 'live' ? `مباشر ${m.minute || 1}'` : m.status === 'finished' ? 'انتهت' : esc(m.kickoff)}</div>
+                  </div>
+                  <div style="text-align:center">${renderCrest(a,48)}<div style="font-weight:700;margin-top:6px">${esc(a.name)}</div></div>
+                </div>
+                <div class="card">
+                  <div class="card-head">أحداث المباراة (${(m.events || []).length})</div>
+                  ${(m.events || []).length === 0 ? `<div class="empty" style="padding:18px">لم تُسجل أحداث بعد.</div>` : m.events.map(ev => `
+                    <div class="list-item">
+                      <span>${ev.type === 'goal' ? '⚽' : ev.type === 'yellow' ? '🟨' : ev.type === 'red' ? '🟥' : '🔄'} <strong>${esc(ev.player)}</strong> (${ev.teamSide === 'home' ? esc(h.shortName) : esc(a.shortName)})</span>
+                      <span class="score-ltr muted">${ev.minute}'</span>
+                    </div>`).join('')}
+                </div>
+                <div>
+                  <div class="muted" style="margin-bottom:8px">توقعك لنتيجة المباراة:</div>
+                  <div class="row-gap">
+                    ${[['home', `فوز ${h.shortName}`],['draw','تعادل'],['away', `فوز ${a.shortName}`]].map(([k,lbl]) => `<button class="btn ${pred === k ? 'btn-primary' : 'btn-outline'}" data-pred="${esc(m.id)}:${k}">${esc(lbl)}</button>`).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>`;
+        }
+        if (ui.openArticleId) {
+          const a = state.articles.find(x => x.id === ui.openArticleId);
+          if (!a) return '';
+          return `
+            <div class="modal-backdrop" data-close-modal="1">
+              <div class="modal space-y" onclick="event.stopPropagation()">
+                <div class="row-between">
+                  <span class="muted">${esc(a.categoryLabel)} · ${esc(a.author)}</span>
+                  <button class="btn-chip" data-close-modal="1">إغلاق</button>
+                </div>
+                <h2 class="font-display" style="font-size:22px">${esc(a.title)}</h2>
+                <p style="margin:0;color:var(--muted);font-size:14px">${esc(a.summary)}</p>
+                <div style="line-height:1.9;font-size:15px;white-space:pre-line">${esc(a.body)}</div>
+              </div>
+            </div>`;
+        }
+        return '';
+      }
+
+      function render() {
+        applyTheme();
+        let body = '';
+        if (ui.tab === 'matches') body = renderMatches();
+        else if (ui.tab === 'standings') body = renderStandings();
+        else if (ui.tab === 'scorers') body = renderScorers();
+        else if (ui.tab === 'news') body = renderNews();
+        else body = renderFavorites();
+
+        document.getElementById('app').innerHTML = `
+          ${renderHeader()}
+          <main class="container">${body}</main>
+          <footer class="desktop-footer">
+            <div class="container row-between">
+              <span><strong class="font-display" style="color:var(--text);font-size:14px">أم القرى كورة</strong> · نتائج المباريات والدوريات والفرق واللاعبين</span>
+              <button class="btn-chip" data-action="toggle-theme">${state.theme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي'}</button>
+            </div>
+          </footer>
+          ${renderModal()}
+        `;
+      }
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === STORAGE_KEY) {
+          Object.assign(state, loadState());
+          render();
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        const el = e.target.closest('[data-nav],[data-action],[data-date],[data-status],[data-fav],[data-open-match],[data-open-art],[data-close-modal],[data-st-lg],[data-sc-metric],[data-news-cat],[data-pred]');
+        if (!el) return;
+
+        if (el.dataset.nav) { ui.tab = el.dataset.nav; render(); window.scrollTo(0, 0); return; }
+        if (el.dataset.action === 'refresh') { Object.assign(state, loadState()); render(); toast('تم تحديث النتائج.'); return; }
+        if (el.dataset.action === 'toggle-theme') { state.theme = state.theme === 'dark' ? 'light' : 'dark'; savePrefs(); render(); return; }
+        if (el.dataset.action === 'cycle-sort') {
+          ui.standingsSort = ui.standingsSort === 'points' ? 'gf' : ui.standingsSort === 'gf' ? 'gd' : 'points';
+          render(); return;
+        }
+        if (el.dataset.date !== undefined) { ui.selectedDate = Number(el.dataset.date); render(); return; }
+        if (el.dataset.status) { ui.statusFilter = el.dataset.status; render(); return; }
+        if (el.dataset.stLg) { ui.standingsLeagueId = el.dataset.stLg; render(); return; }
+        if (el.dataset.scMetric) { ui.scorersMetric = el.dataset.scMetric; render(); return; }
+        if (el.dataset.newsCat) { ui.newsCategory = el.dataset.newsCat; render(); return; }
+        if (el.dataset.fav) {
+          const id = el.dataset.fav;
+          const idx = state.favorites.indexOf(id);
+          if (idx >= 0) state.favorites.splice(idx, 1); else state.favorites.push(id);
+          savePrefs(); render(); return;
+        }
+        if (el.dataset.openMatch) { ui.openMatchId = el.dataset.openMatch; render(); return; }
+        if (el.dataset.openArt) { ui.openArticleId = el.dataset.openArt; render(); return; }
+        if (el.dataset.closeModal) { ui.openMatchId = null; ui.openArticleId = null; render(); return; }
+        if (el.dataset.pred) {
+          const [mid, choice] = el.dataset.pred.split(':');
+          state.predictions[mid] = choice; savePrefs(); render(); toast('تم حفظ توقعك.'); return;
+        }
+      });
+
+      document.addEventListener('input', (e) => {
+        if (e.target.id === 'search-input') {
+          const pos = e.target.selectionStart;
+          ui.search = e.target.value;
+          render();
+          const next = document.getElementById('search-input');
+          if (next) { next.focus(); if (pos !== null) next.setSelectionRange(pos, pos); }
+        }
+      });
+
+      document.addEventListener('change', (e) => {
+        if (e.target.id === 'match-league-filter') { ui.leagueFilter = e.target.value; render(); }
+        if (e.target.id === 'sc-league') { ui.scorersLeague = e.target.value; render(); }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

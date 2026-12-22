@@ -1,0 +1,1493 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة أم القرى كورة — لوحة التحكم</title>
+  <meta name="theme-color" content="#0F172A" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F6F8;
+      --surface: #FFFFFF;
+      --surface-2: #F8FAFC;
+      --border: #E2E8F0;
+      --text: #111827;
+      --muted: #64748B;
+      --primary: #0B6B43;
+      --primary-hover: #095636;
+      --navy: #0F172A;
+      --live: #C81E1E;
+    }
+    html.dark {
+      --bg: #0B0F13;
+      --surface: #141B22;
+      --surface-2: #0D1318;
+      --border: #1E293B;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: "IBM Plex Sans Arabic", "Cairo", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .font-display { font-family: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif; margin: 0; }
+    .score-ltr {
+      direction: ltr; unicode-bidi: isolate;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 30; height: 64px;
+      background: var(--navy); color: #fff; border-bottom: 1px solid #1E293B;
+    }
+    .topbar-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand {
+      font-family: "Cairo", sans-serif; font-weight: 800; font-size: 20px;
+      background: none; border: 0; color: #fff; white-space: nowrap; padding: 0;
+    }
+    .nav-desktop { display: none; align-items: center; gap: 22px; font-size: 14px; font-weight: 500; }
+    .nav-link {
+      position: relative; background: none; border: 0; color: #94A3B8;
+      padding: 6px 0; white-space: nowrap; transition: color 0.15s;
+    }
+    .nav-link:hover, .nav-link.active { color: #fff; font-weight: 700; }
+    .nav-link.active::after {
+      content: ""; position: absolute; inset-inline: 0; bottom: -17px;
+      height: 2px; background: #34D399;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 40px; padding: 0 16px; border-radius: 10px;
+      border: 1px solid transparent; font-size: 13px; font-weight: 600;
+      white-space: nowrap; text-decoration: none; transition: opacity 0.15s, background 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-emerald { background: #059669; color: #fff; }
+    .btn-emerald:hover { background: #10B981; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: #1E293B; }
+    html.dark .btn-navy { background: #fff; color: #0F172A; }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { background: var(--surface-2); }
+    .btn-danger {
+      background: transparent; color: #DC2626; border-color: rgba(220,38,38,0.25);
+      min-height: 34px; padding: 0 10px; font-size: 12px;
+    }
+    .btn-chip {
+      min-height: 34px; padding: 0 10px; border-radius: 8px; font-size: 12px;
+      font-weight: 600; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text);
+    }
+    .btn-chip.green { background: rgba(11,107,67,0.12); color: #0B6B43; border-color: rgba(11,107,67,0.25); }
+    html.dark .btn-chip.green { color: #34D399; }
+
+    /* Layout */
+    main { padding: 24px 0 92px; }
+    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; }
+    .grid-kpi { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .grid-2-eq { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+    .card-pad { padding: 20px; }
+    .card-head {
+      padding: 12px 18px; background: var(--surface-2); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-family: "Cairo", sans-serif; font-weight: 700; font-size: 14px;
+    }
+    .kpi { padding: 16px; }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-val { font-family: "IBM Plex Mono", monospace; font-size: 26px; font-weight: 700; margin-top: 4px; }
+    .kpi-val.live { color: var(--live); }
+    .kpi-val.green { color: var(--primary); }
+
+    /* Auth Gate */
+    .auth-wrap { min-height: calc(100vh - 64px); display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+    .auth-card { width: 100%; max-width: 460px; padding: 30px; text-align: center; }
+    .auth-icon {
+      width: 52px; height: 52px; border-radius: 16px; background: var(--navy);
+      color: #34D399; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 12px; font-size: 24px;
+    }
+    .auth-box {
+      font-size: 12px; color: var(--muted); background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      line-height: 1.7; text-align: right; word-break: break-word;
+    }
+
+    /* Notice Banner */
+    .banner {
+      padding: 12px 16px; border-radius: 12px; font-size: 13px; font-weight: 600;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .banner.ok { background: rgba(16,185,129,0.12); color: #065F46; border: 1px solid rgba(16,185,129,0.3); }
+    html.dark .banner.ok { color: #6EE7B7; }
+    .banner.err { background: rgba(239,68,68,0.12); color: #991B1B; border: 1px solid rgba(239,68,68,0.3); }
+    html.dark .banner.err { color: #FCA5A5; }
+    .banner.info { background: rgba(15,23,42,0.06); color: var(--text); border: 1px solid var(--border); }
+
+    /* Inputs */
+    label.field { display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+    input[type="text"], input[type="password"], input[type="number"], input[type="url"], select, textarea {
+      width: 100%; min-height: 40px; padding: 8px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      font-size: 14px; outline: none;
+    }
+    textarea { min-height: 84px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+    input[type="color"] { width: 100%; height: 38px; border: 1px solid var(--border); border-radius: 8px; padding: 2px; background: var(--surface-2); }
+
+    /* Segmented Tabs */
+    .seg {
+      display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px;
+      border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .seg button {
+      border: 0; background: transparent; color: var(--muted); padding: 7px 14px;
+      border-radius: 8px; font-size: 12px; font-weight: 600; white-space: nowrap;
+    }
+    .seg button.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+
+    /* Code box */
+    .code-box {
+      position: relative; border-radius: 12px; background: #020617; color: #E2E8F0;
+      padding: 16px; font-size: 12px; font-family: "IBM Plex Mono", monospace;
+      overflow-x: auto; direction: ltr; text-align: left;
+    }
+    .code-box pre { margin: 0; }
+    .copy-btn {
+      position: absolute; top: 10px; right: 10px; background: #1E293B; color: #E2E8F0;
+      border: 0; border-radius: 6px; padding: 5px 10px; font-size: 11px; font-weight: 600;
+    }
+
+    /* Lists & Empty */
+    .list-item {
+      padding: 13px 16px; border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .list-item:last-child { border-bottom: 0; }
+    .empty { padding: 36px 20px; text-align: center; color: var(--muted); font-size: 14px; }
+    .empty h2 { color: var(--text); font-size: 18px; margin-bottom: 6px; }
+
+    /* Account bar */
+    .account-bar {
+      padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px; font-size: 13px;
+    }
+    .mode-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .mode-pill.cloud { background: rgba(16,185,129,0.14); color: #047857; }
+    html.dark .mode-pill.cloud { color: #34D399; }
+    .mode-pill.local { background: rgba(245,158,11,0.15); color: #B45309; }
+    html.dark .mode-pill.local { color: #FBBF24; }
+
+    /* Mobile bottom nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; inset-inline: 0; z-index: 40; height: 64px;
+      background: var(--navy); border-top: 1px solid #1E293B;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+    }
+    .bottom-nav button {
+      background: none; border: 0; color: #94A3B8; font-size: 11px; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    }
+    .bottom-nav button.active { color: #34D399; }
+
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .row-gap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .space-y { display: flex; flex-direction: column; gap: 16px; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+    .desktop-footer {
+      display: none; border-top: 1px solid var(--border);
+      background: var(--surface); padding: 18px 0; font-size: 12px; color: var(--muted);
+    }
+
+    @media (min-width: 860px) {
+      .nav-desktop { display: flex; }
+      .bottom-nav { display: none; }
+      .desktop-footer { display: block; }
+      main { padding: 24px 0 44px; }
+      .grid-kpi { grid-template-columns: repeat(4, 1fr); }
+      .grid-2-eq { grid-template-columns: 1fr 1fr; }
+      .grid-2-admin { display: grid; grid-template-columns: 5fr 7fr; gap: 20px; align-items: start; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script type="module">
+    const BOOTSTRAPPED_ADMIN_EMAIL = 'mdthr6250@gmail.com';
+    const STORAGE_KEY = 'ummalqura_koora_standalone_v1';
+    const FIREBASE_CONFIG = {
+      projectId: 'xerotic-drive-3drm3',
+      appId: '1:875601863828:web:1762d9f3201a37d683c081',
+      apiKey: 'AIzaSyAG1-yQuBtttDxdbZOVB8x3I4VZAgSd9Lg',
+      authDomain: 'xerotic-drive-3drm3.firebaseapp.com',
+      firestoreDatabaseId: 'ai-studio-3cd45746-c061-42c4-acb5-7e400d59c038',
+      storageBucket: 'xerotic-drive-3drm3.firebasestorage.app',
+      messagingSenderId: '875601863828',
+    };
+
+    const CATEGORY_LABELS = {
+      arab: 'دوريات عربية',
+      analysis: 'تحليل',
+      europe: 'أوروبا',
+      transfers: 'انتقالات',
+    };
+
+    const USER_CAPACITOR_CONFIG = JSON.stringify({
+      appId: 'com.ummalqura.koora.user',
+      appName: 'أم القرى كورة',
+      webDir: 'dist',
+      server: { url: 'https://YOUR_PUBLISHED_URL/?app=user', cleartext: false },
+      android: { backgroundColor: '#0B6B43' },
+    }, null, 2);
+
+    const ADMIN_CAPACITOR_CONFIG = JSON.stringify({
+      appId: 'com.ummalqura.koora.admin',
+      appName: 'إدارة أم القرى كورة',
+      webDir: 'dist',
+      server: { url: 'https://YOUR_PUBLISHED_URL/?app=admin', cleartext: false },
+      android: { backgroundColor: '#0F172A' },
+    }, null, 2);
+
+    const isFileProtocol = location.protocol === 'file:';
+
+    const defaultState = () => ({
+      leagues: [],
+      teams: [],
+      players: [],
+      matches: [],
+      articles: [],
+      favorites: [],
+      predictions: {},
+      theme: 'light',
+    });
+
+    const LOCAL_AUTH_KEY = 'ummalqura_local_admin_auth_v1';
+
+    const state = {
+      mode: 'cloud', // 'cloud' | 'local'
+      authReady: isFileProtocol,
+      authMode: 'login', // 'login' | 'setup'
+      showPassword: false,
+      localUnlocked: false,
+      user: null,
+      isAdmin: false,
+      busy: false,
+      notice: '',
+      error: '',
+      tab: 'matches', // matches | catalog | articles | admins | apk
+      catalogStep: 'leagues', // leagues | teams | players
+      matchFormOpen: false,
+      eventMatchId: null,
+      tmLeagueId: '',
+      plLeagueFilter: 'all',
+      mfLeagueId: '',
+      copiedKey: '',
+      leagues: [],
+      teams: [],
+      players: [],
+      matches: [],
+      articles: [],
+      adminList: [],
+      favorites: [],
+      predictions: {},
+      theme: localStorage.getItem('ummalqura_theme_v1') === 'dark' ? 'dark' : 'light',
+      teamPreview: { code: 'UQK', primary: '#0B6B43', secondary: '#FFFFFF', shape: 'shield', stripe: 'stripes' },
+    };
+
+    // Firebase SDK handles (loaded dynamically on http/https)
+    let fb = null;
+    let auth = null;
+    let db = null;
+    let unsubs = [];
+
+    function hasLocalPass() {
+      try { return Boolean(localStorage.getItem(LOCAL_AUTH_KEY)); } catch (e) { return false; }
+    }
+
+    async function hashLocalPassword(saltHex, password) {
+      const data = new TextEncoder().encode(saltHex + ':' + password);
+      const buf = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function formatAuthError(err) {
+      const raw = err instanceof Error ? err.message : String(err);
+      const code = (err && err.code) || '';
+      if (code === 'auth/operation-not-allowed' || raw.includes('operation-not-allowed')) {
+        return 'يجب تفعيل خيار Email/Password من لوحة Firebase Console (Authentication ← Sign-in method ← Email/Password) مرة واحدة أولاً.';
+      }
+      if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found' || raw.includes('invalid-credential')) {
+        return 'كلمة السر غير صحيحة أو لم يتم تعيين كلمة سر لحساب الأدمن بعد. اضغط «نسيت / تعيين كلمة السر» بالأسفل.';
+      }
+      if (code === 'auth/email-already-in-use' || raw.includes('email-already-in-use')) {
+        return 'هذا الحساب مفعّل مسبقًا. اضغط «نسيت / تعيين كلمة السر» بالأسفل ليصلك رابط اختيار كلمة السر عبر البريد.';
+      }
+      if (code === 'auth/weak-password' || raw.includes('weak-password')) {
+        return 'كلمة السر ضعيفة. أدخل 6 أحرف على الأقل.';
+      }
+      if (code === 'auth/too-many-requests' || raw.includes('too-many-requests')) {
+        return 'محاولات كثيرة متتالية. انتظر قليلًا ثم أعد المحاولة.';
+      }
+      return raw;
+    }
+
+    function esc(v) {
+      return String(v == null ? '' : v)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function safeId(raw, maxLen = 64) {
+      return String(raw || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, maxLen) || `id-${Date.now()}`.slice(0, maxLen);
+    }
+
+    function clampText(text, max) { return String(text || '').trim().slice(0, max); }
+    function clampInt(n, min, max) {
+      const v = Number(n);
+      return Math.max(min, Math.min(max, Math.round(Number.isFinite(v) ? v : min)));
+    }
+
+    function notify(msg) { state.error = ''; state.notice = msg; render(); }
+    function fail(err) { state.notice = ''; state.error = err instanceof Error ? err.message : String(err); render(); }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+    }
+
+    function teamById(id) { return state.teams.find((t) => t.id === id) || null; }
+    function leagueById(id) { return state.leagues.find((l) => l.id === id) || null; }
+
+    function saveLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          leagues: state.leagues,
+          teams: state.teams,
+          players: state.players,
+          matches: state.matches,
+          articles: state.articles,
+          favorites: state.favorites,
+          predictions: state.predictions,
+          theme: state.theme,
+        }));
+      } catch (e) {}
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? Object.assign(defaultState(), JSON.parse(raw)) : defaultState();
+        state.leagues = parsed.leagues;
+        state.teams = parsed.teams;
+        state.players = parsed.players;
+        state.matches = parsed.matches;
+        state.articles = parsed.articles;
+        state.favorites = parsed.favorites;
+        state.predictions = parsed.predictions;
+        state.theme = parsed.theme || state.theme;
+      } catch (e) {}
+    }
+
+    function enterLocalMode() {
+      stopCloudSubscriptions();
+      state.mode = 'local';
+      state.authReady = true;
+      state.localUnlocked = false;
+      state.error = '';
+      state.notice = '';
+      loadLocal();
+      render();
+    }
+
+    function stopCloudSubscriptions() {
+      unsubs.forEach((u) => { try { u(); } catch (e) {} });
+      unsubs = [];
+    }
+
+    async function initFirebase() {
+      if (isFileProtocol) return;
+      try {
+        const [appMod, authMod, fsMod] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js'),
+          import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js'),
+        ]);
+        fb = { ...appMod, ...authMod, ...fsMod };
+        const app = fb.initializeApp(FIREBASE_CONFIG);
+        auth = fb.getAuth(app);
+        db = fb.getFirestore(app, FIREBASE_CONFIG.firestoreDatabaseId);
+
+        fb.onAuthStateChanged(auth, async (u) => {
+          state.user = u;
+          state.isAdmin = false;
+          if (u && u.emailVerified) {
+            if (u.email && u.email.toLowerCase() === BOOTSTRAPPED_ADMIN_EMAIL.toLowerCase()) {
+              state.isAdmin = true;
+            } else {
+              try {
+                const snap = await fb.getDoc(fb.doc(db, 'admins', u.uid));
+                state.isAdmin = snap.exists();
+              } catch (e) {
+                state.isAdmin = false;
+              }
+            }
+          }
+          state.authReady = true;
+          if (state.mode === 'cloud' && state.user && state.isAdmin) {
+            startCloudSubscriptions();
+            refreshAdminList();
+          } else {
+            stopCloudSubscriptions();
+          }
+          render();
+        });
+      } catch (err) {
+        state.authReady = true;
+        state.error = 'تعذر تحميل اتصال السحابة حاليًا (تأكد من الاتصال بالإنترنت أو استخدم الوضع المحلي بالأسفل).';
+        render();
+      }
+    }
+
+    function startCloudSubscriptions() {
+      stopCloudSubscriptions();
+      if (!db || !fb) return;
+
+      unsubs.push(fb.onSnapshot(fb.query(fb.collection(db, 'leagues'), fb.limit(50)), (snap) => {
+        state.leagues = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        render();
+      }, (e) => console.error('leagues:', e)));
+
+      unsubs.push(fb.onSnapshot(fb.query(fb.collection(db, 'teams'), fb.limit(100)), (snap) => {
+        state.teams = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        render();
+      }, (e) => console.error('teams:', e)));
+
+      unsubs.push(fb.onSnapshot(fb.query(fb.collection(db, 'players'), fb.limit(100)), (snap) => {
+        state.players = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        render();
+      }, (e) => console.error('players:', e)));
+
+      unsubs.push(fb.onSnapshot(fb.query(fb.collection(db, 'matches'), fb.limit(50)), (snap) => {
+        state.matches = snap.docs.map((d) => {
+          const data = d.data();
+          return { ...data, id: String(data.id ?? d.id), events: Array.isArray(data.events) ? data.events : [] };
+        });
+        render();
+      }, (e) => console.error('matches:', e)));
+
+      unsubs.push(fb.onSnapshot(fb.query(fb.collection(db, 'articles'), fb.limit(30)), (snap) => {
+        state.articles = snap.docs.map((d) => {
+          const data = d.data();
+          return { ...data, id: String(data.id ?? d.id), body: Array.isArray(data.body) ? data.body : [] };
+        });
+        render();
+      }, (e) => console.error('articles:', e)));
+    }
+
+    async function refreshAdminList() {
+      if (state.mode !== 'cloud' || !db || !fb) return;
+      try {
+        const snap = await fb.getDocs(fb.query(fb.collection(db, 'admins'), fb.limit(50)));
+        state.adminList = snap.docs.map((d) => ({ uid: d.id, label: d.data().label || 'مشرف' }));
+        render();
+      } catch (e) {}
+    }
+
+    function renderCrest(team, size) {
+      const s = size || 28;
+      const p = esc(team.primaryColor || '#0B6B43');
+      const sec = esc(team.secondaryColor || '#FFFFFF');
+      const code = esc((team.code || 'FC').slice(0, 4).toUpperCase());
+      const clipId = 'c_' + Math.random().toString(36).slice(2, 8);
+      let shape = 'M20 2 L35 8 L33 25 C31 32 25 36 20 38 C15 36 9 32 7 25 L5 8 Z';
+      if (team.crestShape === 'circle') shape = 'M20 2 A18 18 0 1 0 20 38 A18 18 0 1 0 20 2 Z';
+      else if (team.crestShape === 'hexagon') shape = 'M20 2 L36 11 L36 29 L20 38 L4 29 L4 11 Z';
+      else if (team.crestShape === 'diamond') shape = 'M20 2 L37 20 L20 38 L3 20 Z';
+
+      let pattern = '';
+      if (team.crestStripe === 'stripes') {
+        pattern = `<rect x="10" y="0" width="5" height="40" fill="${sec}" opacity="0.88"/><rect x="25" y="0" width="5" height="40" fill="${sec}" opacity="0.88"/>`;
+      } else if (team.crestStripe === 'split') {
+        pattern = `<rect x="20" y="0" width="20" height="40" fill="${sec}" opacity="0.9"/>`;
+      } else if (team.crestStripe === 'band') {
+        pattern = `<polygon points="0,30 40,4 40,14 0,40" fill="${sec}" opacity="0.9"/>`;
+      }
+
+      return `<svg width="${s}" height="${s}" viewBox="0 0 40 40" style="flex-shrink:0" aria-hidden="true">
+        <defs><clipPath id="${clipId}"><path d="${shape}"/></clipPath></defs>
+        <path d="${shape}" fill="${p}" stroke="${sec}" stroke-width="1.6"/>
+        <g clip-path="url(#${clipId})">${pattern}</g>
+        <rect x="7" y="13" width="26" height="14" rx="3" fill="rgba(0,0,0,0.52)"/>
+        <text x="20" y="23.5" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700" font-family="IBM Plex Mono, monospace">${code}</text>
+      </svg>`;
+    }
+
+    function downloadText(filename, content) {
+      const blob = new Blob([content], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderHeader() {
+      const tabs = [
+        { id: 'matches', label: 'المباريات', short: 'المباريات' },
+        { id: 'catalog', label: 'الدوريات والفرق واللاعبون', short: 'الإضافة' },
+        { id: 'articles', label: 'الأخبار', short: 'الأخبار' },
+        { id: 'admins', label: 'المشرفون', short: 'المشرفون' },
+        { id: 'apk', label: 'تجهيز APK', short: 'APK' },
+      ];
+      return `
+        <header class="topbar">
+          <div class="container topbar-inner">
+            <button class="brand" data-nav="matches">إدارة أم القرى كورة</button>
+            <nav class="nav-desktop">
+              ${tabs.map((t) => `<button class="nav-link ${state.tab === t.id ? 'active' : ''}" data-nav="${t.id}">${esc(t.label)}</button>`).join('')}
+            </nav>
+            <a class="btn btn-emerald" href="./ummalqura-koora-user.html" target="_blank" rel="noopener">نسخة المستخدمين ↗</a>
+          </div>
+        </header>
+        <nav class="bottom-nav">
+          ${tabs.map((t) => `<button class="${state.tab === t.id ? 'active' : ''}" data-nav="${t.id}">${esc(t.short)}</button>`).join('')}
+        </nav>
+      `;
+    }
+
+    function renderAuthGate() {
+      if (state.mode === 'cloud' && !state.authReady) {
+        return `${renderHeader()}<div class="auth-wrap"><div class="muted">جاري التحقق من صلاحيات الإدارة...</div></div>`;
+      }
+      const isLocal = state.mode === 'local';
+      const localNeedsSetup = isLocal && !hasLocalPass();
+      return `
+        ${renderHeader()}
+        <div class="auth-wrap">
+          <div class="card auth-card space-y">
+            <div>
+              <div class="auth-icon">🔒</div>
+              <h1 class="font-display" style="font-size:24px">${isLocal ? 'دخول الوضع المحلي للأدمن' : 'دخول لوحة الأدمن'}</h1>
+              <p class="muted" style="font-size:13px;line-height:1.8;margin:8px 0 0">
+                ${isLocal
+                  ? (localNeedsSetup
+                      ? 'عيّن كلمة سر محلية لحماية لوحة الأدمن على هذا المتصفح (6 أحرف على الأقل).'
+                      : 'أدخل كلمة السر المحلية لفتح لوحة الإدارة.')
+                  : state.user && !state.user.emailVerified
+                    ? 'تم تسجيل الدخول ولكن يلزم تأكيد البريد الإلكتروني مرة واحدة لتفعيل صلاحيات الإدارة السحابية.'
+                    : state.user
+                      ? `الحساب الحالي (${esc(state.user.email)}) ليس لديه صلاحية إدارة.`
+                      : state.authMode === 'setup'
+                        ? 'أنشئ كلمة سر خاصة للوحة الأدمن لأول مرة (6 أحرف على الأقل).'
+                        : 'أدخل كلمة السر فقط للوصول إلى لوحة إدارة أم القرى كورة.'}
+              </p>
+            </div>
+            ${state.notice ? `<div class="banner ok"><span>${esc(state.notice)}</span></div>` : ''}
+            ${state.error ? `<div class="banner err"><span>${esc(state.error)}</span></div>` : ''}
+            ${!isLocal && state.user && !state.isAdmin ? `<div class="auth-box">معرّف الحساب (UID): <span class="mono">${esc(state.user.uid)}</span></div>` : ''}
+            ${!isLocal && isFileProtocol ? `
+              <div class="auth-box">
+                <strong>تنبيه:</strong> تم فتح الملف مباشرة من الجهاز (<code>file://</code>). للمزامنة السحابية افتح الملف عبر رابط HTTPS الخاص بالتطبيق، أو اضغط بالأسفل للدخول بكلمة سر محلية.
+              </div>` : ''}
+
+            ${isLocal ? `
+              <form id="form-local-auth" class="space-y" style="text-align:right">
+                <label class="field">${localNeedsSetup ? 'كلمة السر المحلية الجديدة' : 'كلمة السر'}
+                  <input type="${state.showPassword ? 'text' : 'password'}" name="password" placeholder="أدخل كلمة السر" required minlength="6" dir="ltr" />
+                </label>
+                <div class="row-between">
+                  <button type="submit" class="btn btn-primary" style="flex:1;min-height:44px" ${state.busy ? 'disabled' : ''}>
+                    ${localNeedsSetup ? 'حفظ والدخول' : 'دخول لوحة الأدمن'}
+                  </button>
+                  <button type="button" class="btn-chip" data-action="toggle-show-pw">${state.showPassword ? 'إخفاء' : 'إظهار'}</button>
+                </div>
+                ${!isFileProtocol ? `<button type="button" class="btn btn-outline" style="width:100%" data-action="switch-cloud">العودة إلى الدخول السحابي</button>` : ''}
+              </form>
+            ` : (!state.user ? `
+              <div class="space-y" style="gap:10px">
+                ${!isFileProtocol ? `
+                  <form id="form-cloud-auth" class="space-y" style="text-align:right">
+                    <label class="field">${state.authMode === 'setup' ? 'كلمة السر الجديدة' : 'كلمة سر الأدمن'}
+                      <input type="${state.showPassword ? 'text' : 'password'}" name="password" placeholder="أدخل كلمة السر" required minlength="6" dir="ltr" />
+                    </label>
+                    <div class="row-between">
+                      <button type="submit" class="btn btn-primary" style="flex:1;min-height:44px" ${state.busy ? 'disabled' : ''}>
+                        ${state.busy ? 'جاري التحقق...' : state.authMode === 'setup' ? 'إنشاء كلمة السر' : 'دخول لوحة الأدمن'}
+                      </button>
+                      <button type="button" class="btn-chip" data-action="toggle-show-pw">${state.showPassword ? 'إخفاء' : 'إظهار'}</button>
+                    </div>
+                    <div class="row-between" style="font-size:12px">
+                      <button type="button" class="nav-link" style="color:var(--primary);font-weight:700;padding:0" data-action="reset-password">نسيت / تعيين كلمة السر؟</button>
+                      <button type="button" class="nav-link" style="color:var(--muted);padding:0" data-action="toggle-auth-mode">${state.authMode === 'login' ? 'تفعيل كلمة سر لأول مرة' : 'لدي كلمة سر بالفعل'}</button>
+                    </div>
+                  </form>
+                ` : ''}
+                <button type="button" class="btn btn-outline" style="min-height:44px" data-action="enter-local">المتابعة بالوضع المحلي (بكلمة سر على الجهاز)</button>
+                <a class="btn btn-outline" style="min-height:42px;border-color:transparent;color:var(--muted)" href="./ummalqura-koora-user.html">فتح نسخة المستخدمين</a>
+              </div>
+            ` : `
+              <div class="space-y" style="gap:10px">
+                ${!state.user.emailVerified ? `
+                  <button type="button" class="btn btn-primary" style="min-height:44px" data-action="resend-verify">إعادة إرسال رابط تأكيد البريد</button>
+                  <button type="button" class="btn btn-outline" style="min-height:42px" data-action="reload-page">تم التأكيد — إعادة تحميل الصفحة</button>
+                ` : ''}
+                <button type="button" class="btn btn-navy" style="min-height:44px" data-action="cloud-signout">تسجيل الخروج</button>
+              </div>
+            `)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMatchesTab() {
+      const liveCount = state.matches.filter((m) => m.status === 'live').length;
+      const upcomingCount = state.matches.filter((m) => m.status === 'upcoming').length;
+      const finishedCount = state.matches.filter((m) => m.status === 'finished').length;
+      const lgId = state.mfLeagueId || (state.leagues[0] ? state.leagues[0].id : '');
+      const lgTeams = state.teams.filter((t) => t.leagueId === lgId);
+      const selectableTeams = lgTeams.length >= 2 ? lgTeams : state.teams;
+
+      return `
+        <div class="space-y">
+          <div class="grid-kpi">
+            <div class="card kpi"><div class="kpi-label">إجمالي المباريات</div><div class="kpi-val">${state.matches.length}</div></div>
+            <div class="card kpi"><div class="kpi-label">مباشر الآن</div><div class="kpi-val live">${liveCount}</div></div>
+            <div class="card kpi"><div class="kpi-label">قادمة</div><div class="kpi-val">${upcomingCount}</div></div>
+            <div class="card kpi"><div class="kpi-label">منتهية</div><div class="kpi-val green">${finishedCount}</div></div>
+          </div>
+
+          <div class="row-between">
+            <h1 class="font-display" style="font-size:24px">إدارة المباريات والنتائج</h1>
+            <div class="row-gap">
+              ${state.leagues.length === 0 || state.teams.length < 2
+                ? `<button class="btn btn-primary" data-nav="catalog">+ أضف الدوري والفرق أولاً</button>`
+                : `<button class="btn btn-primary" data-action="toggle-match-form">${state.matchFormOpen ? 'إلغاء النموذج' : '+ إضافة مباراة / نتيجة'}</button>`}
+            </div>
+          </div>
+
+          ${state.matchFormOpen && selectableTeams.length >= 2 ? `
+            <form class="card card-pad space-y" id="form-match">
+              <div class="grid-form">
+                <label class="field">الدوري<select name="leagueId" id="mf-league">${state.leagues.map((l) => `<option value="${esc(l.id)}" ${l.id === lgId ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</select></label>
+                <label class="field">المضيف<select name="homeTeamId">${selectableTeams.map((t, i) => `<option value="${esc(t.id)}" ${i === 0 ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>
+                <label class="field">الضيف<select name="awayTeamId">${selectableTeams.map((t, i) => `<option value="${esc(t.id)}" ${i === 1 ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>
+                <label class="field">الحالة<select name="status"><option value="upcoming">قادمة</option><option value="live">مباشر</option><option value="finished">انتهت (تُحسب بالترتيب)</option></select></label>
+                <label class="field">أهداف المضيف<input type="number" name="homeScore" min="0" max="50" value="0" /></label>
+                <label class="field">أهداف الضيف<input type="number" name="awayScore" min="0" max="50" value="0" /></label>
+                <label class="field">اليوم<select name="dateOffset"><option value="-1">أمس</option><option value="0" selected>اليوم</option><option value="1">غدًا</option><option value="2">بعد غد</option></select></label>
+                <label class="field">وقت الانطلاق<input type="text" name="kickoff" value="21:00" /></label>
+                <label class="field">الملعب<input type="text" name="venue" value="الملعب الرئيسي" /></label>
+                <label class="field">الجولة<input type="text" name="round" value="الجولة 1" /></label>
+                <label class="field">القناة الناقلة<input type="text" name="broadcast" value="القناة الرياضية" /></label>
+                <label class="field">الحكم<input type="text" name="referee" value="غير محدد" /></label>
+              </div>
+              <button type="submit" class="btn btn-primary" style="align-self:flex-start" ${state.busy ? 'disabled' : ''}>حفظ المباراة / النتيجة</button>
+            </form>` : ''}
+
+          <div class="space-y">
+            ${state.matches.length === 0 ? `
+              <div class="card empty">
+                <h2>${state.leagues.length === 0 ? 'ابدأ بإضافة الدوري الخاص بك أولاً' : 'لا توجد مباريات مسجلة بعد'}</h2>
+                <p>${state.leagues.length === 0 ? 'انتقل إلى تبويب «الدوريات والفرق واللاعبون» لإنشاء دوريك وفرقه ولاعبيه، ثم سجّل النتائج هنا.' : 'اضغط على «+ إضافة مباراة / نتيجة» لتسجيل المباريات وتحديث الترتيب.'}</p>
+              </div>` : state.matches.map((m) => {
+                const h = teamById(m.homeTeamId), a = teamById(m.awayTeamId), l = leagueById(m.leagueId);
+                if (!h || !a) return '';
+                return `
+                  <div class="card card-pad space-y" style="gap:12px">
+                    <div class="row-between">
+                      <div>
+                        <div class="muted">${l ? esc(l.name) : ''} · ${esc(m.round || '')} · ${esc(m.kickoff || '')} · ${esc(m.venue || '')}</div>
+                        <div class="row-gap" style="margin-top:8px">
+                          ${renderCrest(h, 28)}<strong>${esc(h.shortName)}</strong>
+                          <span class="score-ltr" style="font-size:22px;font-weight:800;padding:0 6px">${m.homeScore} - ${m.awayScore}</span>
+                          <strong>${esc(a.shortName)}</strong>${renderCrest(a, 28)}
+                        </div>
+                      </div>
+                      <div class="row-gap">
+                        <select data-m-status="${esc(m.id)}" style="width:auto;min-height:34px;font-size:12px">
+                          <option value="upcoming" ${m.status === 'upcoming' ? 'selected' : ''}>قادمة</option>
+                          <option value="live" ${m.status === 'live' ? 'selected' : ''}>مباشر</option>
+                          <option value="finished" ${m.status === 'finished' ? 'selected' : ''}>انتهت</option>
+                        </select>
+                        <button class="btn-chip" data-m-score="${esc(m.id)}:home:-1">-</button>
+                        <button class="btn-chip green" data-m-score="${esc(m.id)}:home:1">+1 ${esc(h.shortName)}</button>
+                        <button class="btn-chip" data-m-score="${esc(m.id)}:away:-1">-</button>
+                        <button class="btn-chip" data-m-score="${esc(m.id)}:away:1">+1 ${esc(a.shortName)}</button>
+                        <button class="btn-chip" data-m-ev-toggle="${esc(m.id)}">+ حدث</button>
+                        <button class="btn btn-danger" data-del-m="${esc(m.id)}">حذف</button>
+                      </div>
+                    </div>
+                    ${(m.events || []).length > 0 ? `<div class="muted" style="border-top:1px solid var(--border);padding-top:8px">${m.events.map((ev) => `${ev.type === 'goal' ? '⚽' : ev.type === 'yellow' ? '🟨' : ev.type === 'red' ? '🟥' : '🔄'} ${esc(ev.player)} (${ev.minute}')`).join(' · ')}</div>` : ''}
+                    ${state.eventMatchId === m.id ? `
+                      <form class="grid-form" data-form-ev="${esc(m.id)}" style="padding-top:10px;border-top:1px solid var(--border)">
+                        <select name="teamSide"><option value="home">${esc(h.shortName)}</option><option value="away">${esc(a.shortName)}</option></select>
+                        <select name="type"><option value="goal">هدف</option><option value="yellow">صفراء</option><option value="red">حمراء</option><option value="sub">تبديل</option></select>
+                        <input type="number" name="minute" value="65" min="1" max="130" placeholder="الدقيقة" />
+                        <input type="text" name="player" placeholder="اسم اللاعب" required />
+                        <button type="submit" class="btn btn-primary">إضافة الحدث</button>
+                      </form>` : ''}
+                  </div>`;
+              }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCatalogTab() {
+      const step = state.catalogStep;
+      const activeTmLeague = state.tmLeagueId || (state.leagues[0] ? state.leagues[0].id : '');
+      const plTeams = state.plLeagueFilter === 'all' ? state.teams : state.teams.filter((t) => t.leagueId === state.plLeagueFilter);
+      const pvTeam = {
+        code: state.teamPreview.code,
+        primaryColor: state.teamPreview.primary,
+        secondaryColor: state.teamPreview.secondary,
+        crestShape: state.teamPreview.shape,
+        crestStripe: state.teamPreview.stripe,
+      };
+      return `
+        <div class="space-y">
+          <div class="row-between">
+            <div>
+              <h1 class="font-display" style="font-size:24px">إنشاء وإدارة الدوري الخاص بك</h1>
+              <div class="muted">1. أضف الدوري ← 2. أضف الفرق ← 3. أضف اللاعبين ← 4. سجّل المباريات والنتائج</div>
+            </div>
+            <div class="seg">
+              <button class="${step === 'leagues' ? 'active' : ''}" data-cstep="leagues">1. الدوري (${state.leagues.length})</button>
+              <button class="${step === 'teams' ? 'active' : ''}" data-cstep="teams">2. الفرق (${state.teams.length})</button>
+              <button class="${step === 'players' ? 'active' : ''}" data-cstep="players">3. اللاعبون (${state.players.length})</button>
+              <button data-nav="matches" style="color:var(--primary)">4. النتائج ←</button>
+            </div>
+          </div>
+
+          ${step === 'leagues' ? `
+            <div class="grid-2-admin">
+              <form class="card card-pad space-y" id="form-league">
+                <h2 class="font-display" style="font-size:18px">إضافة دوري جديد</h2>
+                <label class="field">اسم الدوري<input type="text" name="name" placeholder="مثال: بطولة أم القرى" required /></label>
+                <div class="grid-form">
+                  <label class="field">الاسم المختصر<input type="text" name="shortName" placeholder="أم القرى" /></label>
+                  <label class="field">الموسم<input type="text" name="season" value="2026/27" /></label>
+                </div>
+                <div class="grid-form">
+                  <label class="field">المدينة / المنطقة<input type="text" name="region" value="مكة المكرمة" /></label>
+                  <label class="field">اللون المميز<input type="color" name="accentColor" value="#0B6B43" /></label>
+                </div>
+                <button type="submit" class="btn btn-primary" ${state.busy ? 'disabled' : ''}>+ حفظ وإضافة الدوري</button>
+              </form>
+              <div class="card">
+                <div class="card-head">الدوريات المضافة (${state.leagues.length})</div>
+                ${state.leagues.length === 0 ? `<div class="empty">لم يتم إضافة أي دوري بعد.</div>` : state.leagues.map((l) => `
+                  <div class="list-item">
+                    <span class="row-gap"><span class="dot" style="background:${esc(l.accentColor)}"></span><div><strong>${esc(l.name)}</strong><div class="muted">${esc(l.region)} · ${esc(l.season)}</div></div></span>
+                    <button class="btn btn-danger" data-del-lg="${esc(l.id)}">حذف</button>
+                  </div>`).join('')}
+              </div>
+            </div>` : ''}
+
+          ${step === 'teams' ? `
+            <div class="grid-2-admin">
+              <form class="card card-pad space-y" id="form-team">
+                <div class="row-between">
+                  <h2 class="font-display" style="font-size:18px">إضافة فريق جديد</h2>
+                  <span id="live-crest-preview">${renderCrest(pvTeam, 44)}</span>
+                </div>
+                <div class="grid-form">
+                  <label class="field">اسم الفريق<input type="text" name="name" placeholder="نادي الوحدة" required /></label>
+                  <label class="field">الاسم المختصر<input type="text" name="shortName" placeholder="الوحدة" /></label>
+                </div>
+                <div class="grid-form">
+                  <label class="field">الدوري<select name="leagueId" required>${state.leagues.map((l) => `<option value="${esc(l.id)}" ${l.id === activeTmLeague ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</select></label>
+                  <label class="field">رمز الشعار (إنجليزي)<input type="text" name="code" id="tm-code" maxlength="4" value="${esc(state.teamPreview.code)}" dir="ltr" /></label>
+                </div>
+                <div class="grid-form">
+                  <label class="field">المدرب<input type="text" name="coach" placeholder="اسم المدرب" /></label>
+                  <label class="field">الملعب<input type="text" name="stadium" placeholder="الملعب الرئيسي" /></label>
+                </div>
+                <div class="grid-form" style="grid-template-columns:repeat(4,1fr)">
+                  <label class="field">أساسي<input type="color" name="primaryColor" id="tm-primary" value="${esc(state.teamPreview.primary)}" /></label>
+                  <label class="field">ثانوي<input type="color" name="secondaryColor" id="tm-secondary" value="${esc(state.teamPreview.secondary)}" /></label>
+                  <label class="field">الشكل<select name="crestShape" id="tm-shape"><option value="shield">درع</option><option value="circle">دائري</option><option value="hexagon">سداسي</option><option value="diamond">معيّن</option></select></label>
+                  <label class="field">النمط<select name="crestStripe" id="tm-stripe"><option value="stripes">مقلم</option><option value="solid">موحد</option><option value="split">منقسم</option><option value="band">وشاح</option></select></label>
+                </div>
+                <button type="submit" class="btn btn-primary" ${state.leagues.length === 0 || state.busy ? 'disabled' : ''}>+ حفظ وإضافة الفريق</button>
+                ${state.leagues.length === 0 ? `<div class="muted" style="color:#DC2626">أضف دوريًا أولاً من الخطوة 1.</div>` : ''}
+              </form>
+              <div class="card">
+                <div class="card-head">الفرق المضافة (${state.teams.length})</div>
+                ${state.teams.length === 0 ? `<div class="empty">لم يتم إضافة أي فريق بعد.</div>` : state.teams.map((t) => {
+                  const l = leagueById(t.leagueId);
+                  return `<div class="list-item">
+                    <span class="row-gap">${renderCrest(t, 30)}<div><strong>${esc(t.name)}</strong><div class="muted">${l ? esc(l.shortName) : ''} · ${esc(t.stadium || '')}</div></div></span>
+                    <button class="btn btn-danger" data-del-tm="${esc(t.id)}">حذف</button>
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>` : ''}
+
+          ${step === 'players' ? `
+            <div class="grid-2-admin">
+              <form class="card card-pad space-y" id="form-player">
+                <h2 class="font-display" style="font-size:18px">إضافة لاعب جديد</h2>
+                <label class="field">اسم اللاعب<input type="text" name="name" placeholder="عبد الله السالم" required /></label>
+                <div class="grid-form">
+                  <label class="field">تصفية بالدوري<select id="pl-lg-filter"><option value="all">كل الدوريات</option>${state.leagues.map((l) => `<option value="${esc(l.id)}" ${state.plLeagueFilter === l.id ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</select></label>
+                  <label class="field">الفريق<select name="teamId" required>${plTeams.map((t) => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('')}</select></label>
+                </div>
+                <div class="grid-form">
+                  <label class="field">رقم القميص<input type="number" name="shirtNumber" min="1" max="99" value="10" /></label>
+                  <label class="field">المركز<select name="position"><option>مهاجم</option><option>جناح</option><option>وسط</option><option>مدافع</option><option>حارس</option></select></label>
+                </div>
+                <div class="grid-form" style="grid-template-columns:repeat(3,1fr)">
+                  <label class="field">مباريات<input type="number" name="matches" min="0" value="0" /></label>
+                  <label class="field">أهداف<input type="number" name="goals" min="0" value="0" /></label>
+                  <label class="field">صناعة<input type="number" name="assists" min="0" value="0" /></label>
+                </div>
+                <div class="grid-form">
+                  <label class="field">ركلات جزاء<input type="number" name="penalties" min="0" value="0" /></label>
+                  <label class="field">شباك نظيفة<input type="number" name="cleanSheets" min="0" value="0" /></label>
+                </div>
+                <button type="submit" class="btn btn-primary" ${plTeams.length === 0 || state.busy ? 'disabled' : ''}>+ حفظ وإضافة اللاعب</button>
+              </form>
+              <div class="card">
+                <div class="card-head">اللاعبون المضافون (${state.players.length})</div>
+                ${state.players.length === 0 ? `<div class="empty">لم يتم إضافة لاعبين بعد.</div>` : state.players.map((p) => {
+                  const t = teamById(p.teamId);
+                  return `<div class="list-item">
+                    <div>
+                      <strong>#${p.shirtNumber} ${esc(p.name)}</strong>
+                      <div class="muted">${t ? esc(t.shortName) : ''} · ${esc(p.position)} · ${p.matches} لعب · ${p.goals} هدف · ${p.assists} صناعة</div>
+                    </div>
+                    <div class="row-gap">
+                      <button class="btn-chip green" data-pl-bump="${esc(p.id)}:goals">+1 هدف</button>
+                      <button class="btn-chip" data-pl-bump="${esc(p.id)}:assists">+1 صناعة</button>
+                      <button class="btn-chip" data-pl-bump="${esc(p.id)}:matches">+1 لعب</button>
+                      <button class="btn btn-danger" data-del-pl="${esc(p.id)}">حذف</button>
+                    </div>
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>` : ''}
+        </div>
+      `;
+    }
+
+    function renderArticlesTab() {
+      return `
+        <div class="grid-2-admin">
+          <form class="card card-pad space-y" id="form-article">
+            <h2 class="font-display" style="font-size:18px">نشر خبر جديد</h2>
+            <input type="text" name="title" placeholder="عنوان الخبر" required />
+            <textarea name="summary" placeholder="ملخص قصير" required></textarea>
+            <textarea name="body" placeholder="نص الخبر الكامل (كل سطر فقرة)" required style="min-height:110px"></textarea>
+            <div class="grid-form">
+              <select name="category">
+                <option value="arab">دوريات عربية</option>
+                <option value="analysis">تحليل</option>
+                <option value="europe">أوروبا</option>
+                <option value="transfers">انتقالات</option>
+              </select>
+              <input type="text" name="author" value="هيئة التحرير" placeholder="اسم الكاتب" />
+              <input type="text" name="readTime" value="3 دقائق" placeholder="مدة القراءة" />
+            </div>
+            <button type="submit" class="btn btn-primary" ${state.busy ? 'disabled' : ''}>نشر الخبر</button>
+          </form>
+          <div class="card">
+            <div class="card-head">الأخبار المنشورة (${state.articles.length})</div>
+            ${state.articles.length === 0 ? `<div class="empty">لا توجد أخبار بعد.</div>` : state.articles.map((a) => `
+              <div class="list-item">
+                <div><strong>${esc(a.title)}</strong><div class="muted">${esc(a.categoryLabel)} · ${esc(a.author)}</div></div>
+                <button class="btn btn-danger" data-del-art="${esc(a.id)}">حذف</button>
+              </div>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminsTab() {
+      return `
+        <div class="space-y" style="max-width:740px">
+          <div>
+            <h1 class="font-display" style="font-size:24px">إدارة صلاحيات المشرفين</h1>
+            <div class="muted">حسابك الأساسي معتمد تلقائيًا. يمكنك منح صلاحية الأدمن لحسابات إضافية عبر معرّف الحساب (UID).</div>
+          </div>
+          ${state.mode === 'local' ? `
+            <div class="banner info"><span>إدارة المشرفين متاحة عند تسجيل الدخول بالوضع السحابي فقط (عبر رابط HTTPS).</span></div>` : `
+            <form class="card card-pad row-gap" id="form-admin">
+              <input type="text" name="uid" placeholder="معرّف الحساب (Firebase UID)" required style="flex:2;min-width:200px" dir="ltr" />
+              <input type="text" name="label" placeholder="الاسم / الصفة" style="flex:1;min-width:140px" />
+              <button type="submit" class="btn btn-primary" ${state.busy ? 'disabled' : ''}>+ إضافة مشرف</button>
+            </form>
+            <div class="card">
+              <div class="list-item">
+                <div><strong>المشرف الرئيسي المعتمد</strong><div class="muted mono">${esc(BOOTSTRAPPED_ADMIN_EMAIL)}</div></div>
+                <span style="color:var(--primary);font-size:12px;font-weight:700">أساسي</span>
+              </div>
+              ${state.adminList.map((adm) => `
+                <div class="list-item">
+                  <div><strong>${esc(adm.label || 'مشرف')}</strong><div class="muted mono">${esc(adm.uid)}</div></div>
+                  <button class="btn btn-danger" data-del-adm="${esc(adm.uid)}" ${state.user && adm.uid === state.user.uid ? 'disabled' : ''}>إزالة</button>
+                </div>`).join('')}
+            </div>`}
+        </div>
+      `;
+    }
+
+    function renderApkTab() {
+      return `
+        <div class="space-y">
+          <div class="row-between">
+            <div>
+              <h1 class="font-display" style="font-size:24px">تجهيز نسختي التطبيق للأندرويد (APK / PWA)</h1>
+              <div class="muted">يمكن تثبيت النسختين عبر PWA أو تغليف كل نسخة في APK منفصل باستخدام الملفات أدناه.</div>
+            </div>
+            <div class="row-gap">
+              <a class="btn btn-primary" href="./ummalqura-koora-user.html" download="ummalqura-koora-user.html">تحميل HTML المستخدم</a>
+              <a class="btn btn-navy" href="./ummalqura-koora-admin.html" download="ummalqura-koora-admin.html">تحميل HTML الأدمن</a>
+              <button class="btn btn-outline" data-action="export-json">تصدير JSON</button>
+              ${state.mode === 'local' ? `<label class="btn btn-outline" style="cursor:pointer">استيراد JSON<input type="file" id="import-json" accept="application/json" style="display:none" /></label>` : ''}
+            </div>
+          </div>
+
+          <div class="grid-2-eq">
+            <div class="card card-pad space-y">
+              <div class="row-between">
+                <div>
+                  <div class="muted" style="color:var(--primary);font-weight:700">النسخة الأولى · الجماهير</div>
+                  <h2 class="font-display" style="font-size:18px">أم القرى كورة (المستخدمين)</h2>
+                  <div class="muted mono">com.ummalqura.koora.user</div>
+                </div>
+                <button class="btn btn-primary" data-dl="user">تحميل الإعداد</button>
+              </div>
+              <div class="code-box">
+                <button class="copy-btn" data-copy="user">${state.copiedKey === 'user' ? 'تم النسخ ✓' : 'نسخ'}</button>
+                <pre>${esc(USER_CAPACITOR_CONFIG)}</pre>
+              </div>
+            </div>
+
+            <div class="card card-pad space-y">
+              <div class="row-between">
+                <div>
+                  <div class="muted" style="font-weight:700">النسخة الثانية · المشرفين</div>
+                  <h2 class="font-display" style="font-size:18px">إدارة أم القرى كورة (الأدمن)</h2>
+                  <div class="muted mono">com.ummalqura.koora.admin</div>
+                </div>
+                <button class="btn btn-navy" data-dl="admin">تحميل الإعداد</button>
+              </div>
+              <div class="code-box">
+                <button class="copy-btn" data-copy="admin">${state.copiedKey === 'admin' ? 'تم النسخ ✓' : 'نسخ'}</button>
+                <pre>${esc(ADMIN_CAPACITOR_CONFIG)}</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-pad space-y" style="gap:10px">
+            <h3 class="font-display" style="font-size:16px">خطوات توليد ملفي APK عبر PWABuilder أو Android Studio</h3>
+            <ol style="margin:0;padding-right:20px;font-size:14px;line-height:2;color:var(--muted)">
+              <li>انشر التطبيق للحصول على رابط HTTPS ثابت.</li>
+              <li>أسرع طريقة: افتح <strong>PWABuilder.com</strong> وألصق رابط <span class="mono" dir="ltr">/?app=user</span> لتوليد APK المستخدمين، ثم كرر نفس الخطوة مع <span class="mono" dir="ltr">/?app=admin</span> لتوليد APK الأدمن.</li>
+              <li>أو محليًا عبر Capacitor باستخدام الأمر التالي:</li>
+            </ol>
+            <div class="code-box"><pre>npm run build &amp;&amp; npx cap add android &amp;&amp; npx cap sync &amp;&amp; npx cap open android</pre></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      applyTheme();
+      const root = document.getElementById('app');
+      if ((state.mode === 'cloud' && (!state.authReady || !state.user || !state.isAdmin)) || (state.mode === 'local' && !state.localUnlocked)) {
+        root.innerHTML = renderAuthGate();
+        return;
+      }
+
+      let body = '';
+      if (state.tab === 'matches') body = renderMatchesTab();
+      else if (state.tab === 'catalog') body = renderCatalogTab();
+      else if (state.tab === 'articles') body = renderArticlesTab();
+      else if (state.tab === 'admins') body = renderAdminsTab();
+      else body = renderApkTab();
+
+      root.innerHTML = `
+        ${renderHeader()}
+        <main class="container space-y">
+          <div class="card account-bar">
+            <div class="row-gap">
+              <span class="mode-pill ${state.mode}">${state.mode === 'cloud' ? '● متصل بالسحابة (Firebase)' : '● الوضع المحلي (داخل المتصفح)'}</span>
+              ${state.user ? `<span class="muted mono">${esc(state.user.email)}</span>` : ''}
+            </div>
+            <div class="row-gap">
+              <button class="btn-chip" data-action="toggle-theme">${state.theme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي'}</button>
+              ${state.mode === 'cloud'
+                ? `<button class="btn-chip" data-action="cloud-signout">تسجيل الخروج</button>`
+                : `<button class="btn-chip" data-action="local-logout">قفل اللوحة</button>${!isFileProtocol ? `<button class="btn-chip green" data-action="switch-cloud">الاتصال بالسحابة</button>` : ''}`}
+            </div>
+          </div>
+          ${state.notice ? `<div class="banner ok"><span>${esc(state.notice)}</span><button class="btn-chip" data-action="clear-msg">إغلاق</button></div>` : ''}
+          ${state.error ? `<div class="banner err"><span>${esc(state.error)}</span><button class="btn-chip" data-action="clear-msg">إغلاق</button></div>` : ''}
+          ${body}
+        </main>
+        <footer class="desktop-footer">
+          <div class="container row-between">
+            <span><strong class="font-display" style="color:var(--text);font-size:14px">إدارة أم القرى كورة</strong> · لوحة التحكم الكاملة (HTML)</span>
+            <span class="muted">${state.mode === 'cloud' ? 'مزامنة لحظية مع نسخة المستخدمين' : 'حفظ محلي داخل المتصفح'}</span>
+          </div>
+        </footer>
+      `;
+    }
+
+    // Event Delegation
+    document.addEventListener('click', async (e) => {
+      const el = e.target.closest('[data-nav],[data-action],[data-cstep],[data-del-lg],[data-del-tm],[data-del-pl],[data-del-m],[data-del-art],[data-del-adm],[data-pl-bump],[data-m-score],[data-m-ev-toggle],[data-copy],[data-dl]');
+      if (!el) return;
+
+      try {
+        if (el.dataset.nav) { state.tab = el.dataset.nav; render(); window.scrollTo(0, 0); return; }
+        if (el.dataset.cstep) { state.catalogStep = el.dataset.cstep; render(); return; }
+        if (el.dataset.action === 'clear-msg') { state.notice = ''; state.error = ''; render(); return; }
+        if (el.dataset.action === 'toggle-theme') {
+          state.theme = state.theme === 'dark' ? 'light' : 'dark';
+          localStorage.setItem('ummalqura_theme_v1', state.theme);
+          if (state.mode === 'local') saveLocal();
+          render(); return;
+        }
+        if (el.dataset.action === 'enter-local') { enterLocalMode(); return; }
+        if (el.dataset.action === 'local-logout') { state.localUnlocked = false; render(); return; }
+        if (el.dataset.action === 'switch-cloud') { state.mode = 'cloud'; state.error = ''; state.notice = ''; render(); return; }
+        if (el.dataset.action === 'toggle-match-form') { state.matchFormOpen = !state.matchFormOpen; render(); return; }
+        if (el.dataset.action === 'toggle-show-pw') { state.showPassword = !state.showPassword; render(); return; }
+        if (el.dataset.action === 'toggle-auth-mode') { state.authMode = state.authMode === 'login' ? 'setup' : 'login'; state.error = ''; state.notice = ''; render(); return; }
+        if (el.dataset.action === 'reload-page') { location.reload(); return; }
+        if (el.dataset.action === 'reset-password') {
+          if (!fb || !auth) return fail('اتصال السحابة غير جاهز بعد.');
+          try {
+            await fb.sendPasswordResetEmail(auth, BOOTSTRAPPED_ADMIN_EMAIL);
+            notify(`تم إرسال رابط تعيين كلمة السر إلى ${BOOTSTRAPPED_ADMIN_EMAIL}.`);
+          } catch (err) { fail(formatAuthError(err)); }
+          return;
+        }
+        if (el.dataset.action === 'resend-verify') {
+          if (!fb || !auth || !auth.currentUser) return;
+          try {
+            await fb.sendEmailVerification(auth.currentUser);
+            notify('تم إعادة إرسال رابط تأكيد البريد الإلكتروني.');
+          } catch (err) { fail(formatAuthError(err)); }
+          return;
+        }
+        if (el.dataset.action === 'cloud-signout') {
+          if (fb && auth) await fb.signOut(auth);
+          stopCloudSubscriptions();
+          return;
+        }
+        if (el.dataset.action === 'export-json') {
+          downloadText('ummalqura-koora-backup.json', JSON.stringify({
+            exportedAt: new Date().toISOString(),
+            leagues: state.leagues, teams: state.teams, players: state.players,
+            matches: state.matches, articles: state.articles,
+          }, null, 2));
+          notify('تم تحميل النسخة الاحتياطية بنجاح.');
+          return;
+        }
+        if (el.dataset.copy) {
+          const text = el.dataset.copy === 'user' ? USER_CAPACITOR_CONFIG : ADMIN_CAPACITOR_CONFIG;
+          await navigator.clipboard.writeText(text);
+          state.copiedKey = el.dataset.copy; render();
+          setTimeout(() => { state.copiedKey = ''; render(); }, 1800);
+          return;
+        }
+        if (el.dataset.dl) {
+          const isUser = el.dataset.dl === 'user';
+          downloadText(isUser ? 'capacitor.user.config.json' : 'capacitor.admin.config.json', isUser ? USER_CAPACITOR_CONFIG : ADMIN_CAPACITOR_CONFIG);
+          return;
+        }
+        if (el.dataset.mEvToggle) { state.eventMatchId = state.eventMatchId === el.dataset.mEvToggle ? null : el.dataset.mEvToggle; render(); return; }
+
+        // Deletions
+        if (el.dataset.delLg) {
+          const id = el.dataset.delLg;
+          if (state.mode === 'cloud') await fb.deleteDoc(fb.doc(db, 'leagues', safeId(id, 32)));
+          else { state.leagues = state.leagues.filter((x) => x.id !== id); saveLocal(); }
+          notify('تم حذف الدوري.'); return;
+        }
+        if (el.dataset.delTm) {
+          const id = el.dataset.delTm;
+          if (state.mode === 'cloud') await fb.deleteDoc(fb.doc(db, 'teams', safeId(id, 32)));
+          else { state.teams = state.teams.filter((x) => x.id !== id); saveLocal(); }
+          notify('تم حذف الفريق.'); return;
+        }
+        if (el.dataset.delPl) {
+          const id = el.dataset.delPl;
+          if (state.mode === 'cloud') await fb.deleteDoc(fb.doc(db, 'players', safeId(id, 64)));
+          else { state.players = state.players.filter((x) => x.id !== id); saveLocal(); }
+          notify('تم حذف اللاعب.'); return;
+        }
+        if (el.dataset.delM) {
+          const id = el.dataset.delM;
+          if (state.mode === 'cloud') await fb.deleteDoc(fb.doc(db, 'matches', safeId(id, 64)));
+          else { state.matches = state.matches.filter((x) => x.id !== id); saveLocal(); }
+          notify('تم حذف المباراة.'); return;
+        }
+        if (el.dataset.delArt) {
+          const id = el.dataset.delArt;
+          if (state.mode === 'cloud') await fb.deleteDoc(fb.doc(db, 'articles', safeId(id, 64)));
+          else { state.articles = state.articles.filter((x) => x.id !== id); saveLocal(); }
+          notify('تم حذف الخبر.'); return;
+        }
+        if (el.dataset.delAdm && state.mode === 'cloud') {
+          await fb.deleteDoc(fb.doc(db, 'admins', safeId(el.dataset.delAdm, 128)));
+          await refreshAdminList();
+          notify('تم سحب صلاحية الأدمن.'); return;
+        }
+
+        // Player quick stat bump
+        if (el.dataset.plBump) {
+          const [pid, field] = el.dataset.plBump.split(':');
+          const pl = state.players.find((x) => x.id === pid);
+          if (!pl) return;
+          const next = {
+            matches: clampInt(pl.matches + (field === 'matches' ? 1 : 0), 0, 200),
+            goals: clampInt(pl.goals + (field === 'goals' ? 1 : 0), 0, 200),
+            assists: clampInt(pl.assists + (field === 'assists' ? 1 : 0), 0, 200),
+            penalties: clampInt(pl.penalties || 0, 0, 100),
+            cleanSheets: clampInt(pl.cleanSheets || 0, 0, 100),
+          };
+          const minutesPerGoal = next.goals > 0 && next.matches > 0 ? clampInt((next.matches * 90) / next.goals, 0, 5000) : 0;
+          if (state.mode === 'cloud') {
+            await fb.updateDoc(fb.doc(db, 'players', safeId(pid, 64)), { ...next, minutesPerGoal, updatedAt: fb.serverTimestamp() });
+          } else {
+            Object.assign(pl, next, { minutesPerGoal });
+            saveLocal();
+          }
+          notify('تم تحديث إحصائيات اللاعب.'); return;
+        }
+
+        // Match score bump
+        if (el.dataset.mScore) {
+          const [mid, side, dStr] = el.dataset.mScore.split(':');
+          const m = state.matches.find((x) => x.id === mid);
+          if (!m) return;
+          const d = Number(dStr);
+          const homeScore = clampInt(m.homeScore + (side === 'home' ? d : 0), 0, 50);
+          const awayScore = clampInt(m.awayScore + (side === 'away' ? d : 0), 0, 50);
+          const status = m.status === 'upcoming' && d > 0 ? 'live' : m.status;
+          const minute = status === 'live' ? (typeof m.minute === 'number' ? m.minute : 1) : undefined;
+          if (state.mode === 'cloud') {
+            const payload = { homeScore, awayScore, status, updatedBy: state.user.uid, updatedAt: fb.serverTimestamp() };
+            if (minute !== undefined) payload.minute = minute;
+            await fb.updateDoc(fb.doc(db, 'matches', safeId(mid, 64)), payload);
+          } else {
+            Object.assign(m, { homeScore, awayScore, status, minute });
+            saveLocal();
+          }
+          notify('تم تحديث النتيجة فورًا.'); return;
+        }
+      } catch (err) {
+        fail(err);
+      }
+    });
+
+    document.addEventListener('input', (e) => {
+      if (['tm-code', 'tm-primary', 'tm-secondary', 'tm-shape', 'tm-stripe'].includes(e.target.id)) {
+        if (e.target.id === 'tm-code') state.teamPreview.code = e.target.value;
+        if (e.target.id === 'tm-primary') state.teamPreview.primary = e.target.value;
+        if (e.target.id === 'tm-secondary') state.teamPreview.secondary = e.target.value;
+        if (e.target.id === 'tm-shape') state.teamPreview.shape = e.target.value;
+        if (e.target.id === 'tm-stripe') state.teamPreview.stripe = e.target.value;
+        const pv = document.getElementById('live-crest-preview');
+        if (pv) pv.innerHTML = renderCrest({
+          code: state.teamPreview.code,
+          primaryColor: state.teamPreview.primary,
+          secondaryColor: state.teamPreview.secondary,
+          crestShape: state.teamPreview.shape,
+          crestStripe: state.teamPreview.stripe,
+        }, 44);
+      }
+    });
+
+    document.addEventListener('change', async (e) => {
+      if (e.target.id === 'pl-lg-filter') { state.plLeagueFilter = e.target.value; render(); }
+      if (e.target.id === 'mf-league') { state.mfLeagueId = e.target.value; render(); }
+      if (e.target.dataset.mStatus) {
+        const mid = e.target.dataset.mStatus;
+        const m = state.matches.find((x) => x.id === mid);
+        if (!m) return;
+        const status = e.target.value;
+        const minute = status === 'live' ? (typeof m.minute === 'number' ? m.minute : 1) : undefined;
+        try {
+          if (state.mode === 'cloud') {
+            const payload = { status, updatedBy: state.user.uid, updatedAt: fb.serverTimestamp() };
+            if (minute !== undefined) payload.minute = minute;
+            await fb.updateDoc(fb.doc(db, 'matches', safeId(mid, 64)), payload);
+          } else {
+            m.status = status; m.minute = minute; saveLocal();
+          }
+          notify('تم تحديث حالة المباراة.');
+        } catch (err) { fail(err); }
+      }
+      if (e.target.id === 'import-json' && e.target.files[0]) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            state.leagues = parsed.leagues || [];
+            state.teams = parsed.teams || [];
+            state.players = parsed.players || [];
+            state.matches = parsed.matches || [];
+            state.articles = parsed.articles || [];
+            saveLocal();
+            notify('تم استيراد النسخة الاحتياطية بنجاح.');
+          } catch (err) { fail('ملف JSON غير صالح.'); }
+        };
+        reader.readAsText(e.target.files[0]);
+      }
+    });
+
+    document.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.busy = true;
+      try {
+        if (e.target.id === 'form-local-auth') {
+          const pw = String(fd.get('password') || '');
+          if (pw.length < 6) throw new Error('أدخل كلمة سر لا تقل عن 6 أحرف.');
+          const storedRaw = localStorage.getItem(LOCAL_AUTH_KEY);
+          if (!storedRaw) {
+            const saltBytes = new Uint8Array(16);
+            crypto.getRandomValues(saltBytes);
+            const salt = Array.from(saltBytes).map((b) => b.toString(16).padStart(2, '0')).join('');
+            const hash = await hashLocalPassword(salt, pw);
+            localStorage.setItem(LOCAL_AUTH_KEY, JSON.stringify({ salt, hash }));
+            state.localUnlocked = true;
+            notify('تم حفظ كلمة السر المحلية وفتح لوحة الإدارة.');
+          } else {
+            const { salt, hash } = JSON.parse(storedRaw);
+            const check = await hashLocalPassword(salt, pw);
+            if (check !== hash) throw new Error('كلمة السر غير صحيحة.');
+            state.localUnlocked = true;
+            notify('تم فتح لوحة الإدارة المحلية.');
+          }
+          return;
+        }
+        if (e.target.id === 'form-cloud-auth') {
+          const pw = String(fd.get('password') || '');
+          if (pw.length < 6) throw new Error('أدخل كلمة سر لا تقل عن 6 أحرف.');
+          if (!fb || !auth) throw new Error('اتصال السحابة غير جاهز بعد.');
+          try {
+            if (state.authMode === 'setup') {
+              const cred = await fb.createUserWithEmailAndPassword(auth, BOOTSTRAPPED_ADMIN_EMAIL, pw);
+              await fb.sendEmailVerification(cred.user);
+              notify('تم إنشاء كلمة السر وإرسال رابط التحقق إلى بريد الأدمن.');
+            } else {
+              await fb.signInWithEmailAndPassword(auth, BOOTSTRAPPED_ADMIN_EMAIL, pw);
+            }
+          } catch (err) {
+            throw new Error(formatAuthError(err));
+          }
+          return;
+        }
+        if (e.target.id === 'form-league') {
+          const id = safeId(`lg-${Date.now().toString(36)}`, 32);
+          const name = clampText(fd.get('name'), 100);
+          const shortName = clampText(fd.get('shortName') || name, 40);
+          if (name.length < 2 || shortName.length < 2) throw new Error('أدخل اسمًا واضحًا للدوري (حرفين على الأقل).');
+          const item = {
+            id, name, shortName,
+            region: clampText(fd.get('region') || 'عام', 60),
+            season: clampText(fd.get('season') || '2026/27', 20),
+            accentColor: clampText(fd.get('accentColor') || '#0B6B43', 16),
+          };
+          if (state.mode === 'cloud') {
+            await fb.setDoc(fb.doc(db, 'leagues', id), {
+              ...item, createdBy: state.user.uid,
+              createdAt: fb.serverTimestamp(), updatedAt: fb.serverTimestamp(),
+            });
+          } else {
+            state.leagues.push(item); saveLocal();
+          }
+          state.tmLeagueId = id; state.plLeagueFilter = id; state.mfLeagueId = id;
+          state.catalogStep = 'teams';
+          notify('تم إنشاء الدوري والانتقال لإضافة الفرق.');
+        } else if (e.target.id === 'form-team') {
+          const leagueId = safeId(fd.get('leagueId'), 32);
+          if (!state.leagues.some((l) => l.id === leagueId)) throw new Error('أضف دوريًا أولاً من الخطوة 1.');
+          const id = safeId(`tm-${Date.now().toString(36)}`, 32);
+          const name = clampText(fd.get('name'), 100);
+          const shortName = clampText(fd.get('shortName') || name, 40);
+          const item = {
+            id, name, shortName, leagueId,
+            country: 'السعودية',
+            stadium: clampText(fd.get('stadium') || 'الملعب الرئيسي', 100),
+            coach: clampText(fd.get('coach') || 'غير محدد', 80),
+            primaryColor: clampText(fd.get('primaryColor') || '#0B6B43', 16),
+            secondaryColor: clampText(fd.get('secondaryColor') || '#FFFFFF', 16),
+            crestShape: String(fd.get('crestShape') || 'shield'),
+            crestStripe: String(fd.get('crestStripe') || 'stripes'),
+            code: clampText(String(fd.get('code') || 'FC').toUpperCase(), 4) || 'FC',
+          };
+          if (state.mode === 'cloud') {
+            await fb.setDoc(fb.doc(db, 'teams', id), {
+              ...item, createdBy: state.user.uid,
+              createdAt: fb.serverTimestamp(), updatedAt: fb.serverTimestamp(),
+            });
+          } else {
+            state.teams.push(item); saveLocal();
+          }
+          notify('تمت إضافة الفريق وشعاره بنجاح.');
+        } else if (e.target.id === 'form-player') {
+          const team = teamById(String(fd.get('teamId')));
+          if (!team) throw new Error('اختر فريقًا صحيحًا أولاً.');
+          const id = safeId(`pl-${Date.now().toString(36)}`, 64);
+          const matches = clampInt(fd.get('matches'), 0, 200);
+          const goals = clampInt(fd.get('goals'), 0, 200);
+          const item = {
+            id,
+            name: clampText(fd.get('name'), 100),
+            teamId: safeId(team.id, 32),
+            leagueId: safeId(team.leagueId, 32),
+            shirtNumber: clampInt(fd.get('shirtNumber') || 10, 1, 99),
+            position: clampText(fd.get('position') || 'مهاجم', 40),
+            matches, goals,
+            assists: clampInt(fd.get('assists'), 0, 200),
+            penalties: clampInt(fd.get('penalties'), 0, 100),
+            cleanSheets: clampInt(fd.get('cleanSheets'), 0, 100),
+            minutesPerGoal: goals > 0 && matches > 0 ? clampInt((matches * 90) / goals, 0, 5000) : 0,
+          };
+          if (state.mode === 'cloud') {
+            await fb.setDoc(fb.doc(db, 'players', id), {
+              ...item, createdBy: state.user.uid,
+              createdAt: fb.serverTimestamp(), updatedAt: fb.serverTimestamp(),
+            });
+          } else {
+            state.players.push(item); saveLocal();
+          }
+          notify('تمت إضافة اللاعب بنجاح.');
+        } else if (e.target.id === 'form-match') {
+          const homeTeamId = safeId(fd.get('homeTeamId'), 32);
+          const awayTeamId = safeId(fd.get('awayTeamId'), 32);
+          if (homeTeamId === awayTeamId) throw new Error('يجب اختيار فريقين مختلفين.');
+          const id = safeId(`m-${Date.now().toString(36)}`, 64);
+          const status = String(fd.get('status') || 'upcoming');
+          const item = {
+            id,
+            leagueId: safeId(fd.get('leagueId'), 32),
+            dateOffset: clampInt(fd.get('dateOffset'), -1, 2),
+            kickoff: clampText(fd.get('kickoff') || '21:00', 10),
+            venue: clampText(fd.get('venue') || 'الملعب الرئيسي', 120),
+            round: clampText(fd.get('round') || 'الجولة 1', 60),
+            status,
+            homeTeamId, awayTeamId,
+            homeScore: clampInt(fd.get('homeScore'), 0, 50),
+            awayScore: clampInt(fd.get('awayScore'), 0, 50),
+            homeFormation: '4-3-3',
+            awayFormation: '4-3-3',
+            referee: clampText(fd.get('referee') || 'غير محدد', 80),
+            broadcast: clampText(fd.get('broadcast') || 'القناة الرياضية', 80),
+            isFeatured: false,
+            events: [],
+          };
+          if (status === 'live') item.minute = 1;
+          if (state.mode === 'cloud') {
+            await fb.setDoc(fb.doc(db, 'matches', id), {
+              ...item, updatedBy: state.user.uid,
+              createdAt: fb.serverTimestamp(), updatedAt: fb.serverTimestamp(),
+            });
+          } else {
+            state.matches.push(item); saveLocal();
+          }
+          state.matchFormOpen = false;
+          notify('تم حفظ المباراة وتحديث الترتيب فورًا.');
+        } else if (e.target.dataset.formEv) {
+          const mid = e.target.dataset.formEv;
+          const m = state.matches.find((x) => x.id === mid);
+          if (!m) return;
+          const type = String(fd.get('type') || 'goal');
+          const side = String(fd.get('teamSide') === 'away' ? 'away' : 'home');
+          const ev = {
+            id: safeId(`ev-${Date.now()}`, 64),
+            minute: clampInt(fd.get('minute') || 1, 1, 130),
+            teamSide: side,
+            type,
+            player: clampText(fd.get('player'), 60),
+          };
+          const events = [...(m.events || []), ev].slice(0, 40).sort((a, b) => a.minute - b.minute);
+          const homeScore = clampInt(m.homeScore + (type === 'goal' && side === 'home' ? 1 : 0), 0, 50);
+          const awayScore = clampInt(m.awayScore + (type === 'goal' && side === 'away' ? 1 : 0), 0, 50);
+          const status = m.status === 'upcoming' ? 'live' : m.status;
+          if (state.mode === 'cloud') {
+            const payload = { events, homeScore, awayScore, status, updatedBy: state.user.uid, updatedAt: fb.serverTimestamp() };
+            if (status === 'live') payload.minute = Math.max(m.minute || 0, ev.minute);
+            await fb.updateDoc(fb.doc(db, 'matches', safeId(mid, 64)), payload);
+          } else {
+            Object.assign(m, { events, homeScore, awayScore, status });
+            saveLocal();
+          }
+          state.eventMatchId = null;
+          notify('تمت إضافة الحدث للمباراة.');
+        } else if (e.target.id === 'form-article') {
+          const id = safeId(`art-${Date.now()}`, 64);
+          const category = String(fd.get('category') || 'arab');
+          const title = clampText(fd.get('title'), 180);
+          const summary = clampText(fd.get('summary'), 400);
+          const body = String(fd.get('body') || '').split('\n').map((p) => clampText(p, 1500)).filter(Boolean).slice(0, 20);
+          if (title.length < 3 || summary.length < 3 || body.length === 0) throw new Error('يرجى تعبئة العنوان والملخص ونص الخبر.');
+          const item = {
+            id, title, summary, body, category,
+            categoryLabel: CATEGORY_LABELS[category] || 'أخبار',
+            author: clampText(fd.get('author') || 'هيئة التحرير', 80),
+            publishedAt: 'الآن',
+            readTime: clampText(fd.get('readTime') || '3 دقائق', 30),
+          };
+          if (state.mode === 'cloud') {
+            await fb.setDoc(fb.doc(db, 'articles', id), {
+              ...item, authorUid: state.user.uid,
+              createdAt: fb.serverTimestamp(), updatedAt: fb.serverTimestamp(),
+            });
+          } else {
+            state.articles.unshift(item); saveLocal();
+          }
+          notify('تم نشر الخبر بنجاح.');
+        } else if (e.target.id === 'form-admin' && state.mode === 'cloud') {
+          const uid = safeId(fd.get('uid'), 128);
+          await fb.setDoc(fb.doc(db, 'admins', uid), {
+            role: 'admin',
+            label: clampText(fd.get('label') || 'مشرف', 100),
+            createdAt: fb.serverTimestamp(),
+          });
+          await refreshAdminList();
+          notify('تم منح صلاحية الأدمن للحساب المحدد.');
+        }
+      } catch (err) {
+        fail(err);
+      } finally {
+        state.busy = false;
+        render();
+      }
+    });
+
+    render();
+    initFirebase();
+  </script>
+</body>
+</html>
